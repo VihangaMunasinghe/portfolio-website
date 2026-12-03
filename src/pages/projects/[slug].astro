@@ -1,0 +1,467 @@
+---
+/**
+ * One shareable page per project (getStaticPaths over src/data/projects.ts).
+ * Same content as the Works modal, laid out as a page: back link, title block, animated
+ * line-art, overview + highlights, a side panel (contribution / domains / stack / links),
+ * and previous / next project cards. No copy lives here: everything comes from the data files.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectArt from '../../components/ui/ProjectArt.astro';
+import SplitText from '../../components/ui/SplitText.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Tag from '../../components/ui/Tag.astro';
+import { projects } from '../../data/projects';
+import { profile } from '../../data/profile';
+import { sections } from '../../data/sections';
+import type { Project } from '../../types';
+
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+
+export function getStaticPaths() {
+  const n = projects.length;
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: projects[(i - 1 + n) % n] as Project,
+      next: projects[(i + 1) % n] as Project,
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const t = sections.modal;
+const p = sections.projectPage;
+
+const pageTitle = `${project.title} | ${profile.name}`;
+const projectLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.description,
+  dateCreated: project.year,
+  creator: { '@type': 'Person', name: profile.name },
+  keywords: project.stack.join(', '),
+};
+---
+
+<BaseLayout title={pageTitle} description={project.description} type="article">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(projectLd)} />
+
+  <article class="pj" aria-labelledby="pj-title">
+    <div class="pj__inner">
+      <a class="pj__back" href="/#works">
+        <Icon name="arrow-left" size={16} />
+        {p.back}
+      </a>
+
+      <header class="pj__head">
+        <p class="pj__meta">{project.category} · {project.period}</p>
+        <h1 class="pj__title" id="pj-title" data-split>
+          <SplitText text={project.title} />
+        </h1>
+        {project.subtitle && <p class="pj__sub reveal">{project.subtitle}</p>}
+      </header>
+
+      <div class="pj__art reveal reveal--card">
+        <div class="pj__glow" aria-hidden="true"></div>
+        <ProjectArt art={project.art} class="pj__art-svg" />
+        <span class="pj__badge">{project.badge}</span>
+      </div>
+
+      <div class="pj__cols">
+        <div class="pj__main">
+          <div class="pj__overview reveal">
+            {project.overview.map((para) => <p>{para}</p>)}
+          </div>
+
+          <section class="pj__block reveal" aria-labelledby="pj-highlights">
+            <h2 class="pj__label" id="pj-highlights">{project.highlightsLabel}</h2>
+            <ul class="pj__list" role="list">
+              {
+                project.highlights.map((h) => (
+                  <li>
+                    <Icon name="check" size={18} class="pj__check" />
+                    <span>{h}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
+
+        <aside class="pj__side reveal reveal--card">
+          <div class="pj__block">
+            <h2 class="pj__label">{t.contribution}</h2>
+            <p class="pj__contrib">{project.contribution}</p>
+          </div>
+          {
+            project.domains.length > 0 && (
+              <div class="pj__block">
+                <h2 class="pj__label">{t.domains}</h2>
+                <ul class="pj__tags" role="list">
+                  {project.domains.map((d) => (
+                    <li>
+                      <Tag accent>{d}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          <div class="pj__block">
+            <h2 class="pj__label">{t.stack}</h2>
+            <ul class="pj__tags" role="list">
+              {project.stack.map((s) => (
+                <li>
+                  <Tag>{s}</Tag>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {
+            project.links.map((l) => (
+              <a class="pj__link" href={l.url} target="_blank" rel="noopener noreferrer">
+                {l.label}
+                <span class="pj__link-dot" aria-hidden="true">
+                  <Icon name="arrow-up-right" size={16} />
+                </span>
+              </a>
+            ))
+          }
+        </aside>
+      </div>
+
+      <nav class="pj__pager" aria-label={p.pager}>
+        <a class="pager" href={`/projects/${prev.slug}/`} rel="prev">
+          <span class="pager__dir"><Icon name="arrow-left" size={14} />{p.previous}</span>
+          <span class="pager__title">{prev.title}</span>
+        </a>
+        <a class="pager pager--next" href={`/projects/${next.slug}/`} rel="next">
+          <span class="pager__dir">{p.next}<Icon name="arrow-right" size={14} /></span>
+          <span class="pager__title">{next.title}</span>
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .pj {
+    position: relative;
+    overflow: hidden;
+    padding: 150px var(--pad-x) 110px;
+    background: var(--bg-warm);
+  }
+
+  .pj__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .pj__back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .pj__back:hover {
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+
+  .pj__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pj__meta {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--bronze);
+  }
+
+  .pj__title {
+    font-size: clamp(34px, 4.6vw, 64px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -1.4px;
+  }
+
+  .pj__sub {
+    max-width: 780px;
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+
+  .pj__art {
+    position: relative;
+    height: clamp(240px, 36vw, 400px);
+    padding: 56px 40px 24px;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: #110e0d;
+    border: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pj__glow {
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(210, 154, 98, 0.32) 0%, rgba(210, 154, 98, 0) 62%);
+  }
+
+  .pj__art :global(.pj__art-svg) {
+    position: relative;
+    max-width: 640px;
+  }
+
+  .pj__badge {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a89a8d;
+    background: rgba(20, 17, 16, 0.7);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-pill);
+    padding: 6px 12px;
+    line-height: 1.4;
+  }
+
+  .pj__cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .pj__main {
+    flex: 1 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .pj__overview {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--body);
+  }
+
+  .pj__block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pj__label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .pj__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pj__list li {
+    display: flex;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #e2d6c8;
+  }
+
+  .pj__list :global(.pj__check) {
+    flex: 0 0 18px;
+    margin-top: 4px;
+    color: var(--bronze);
+  }
+
+  .pj__side {
+    flex: 0 1 340px;
+    min-width: min(100%, 280px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 26px;
+    border-radius: 24px;
+    background: #110e0d;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .pj__contrib {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--white);
+  }
+
+  .pj__tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pj__tags :global(.tag:not(.tag--accent)) {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .pj__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    height: 48px;
+    padding: 0 6px 0 20px;
+    border-radius: var(--radius-pill);
+    background: var(--bronze);
+    color: var(--bg-hero);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .pj__link-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .pj__link:hover .pj__link-dot {
+    transform: translate(2px, -2px);
+  }
+
+  /* Previous / next */
+  .pj__pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .pager {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 26px;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    transition:
+      transform 0.4s var(--ease-out),
+      border-color 0.3s,
+      background 0.3s;
+  }
+
+  .pager--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .pager:hover {
+    transform: translateY(-5px);
+    border-color: rgba(210, 154, 98, 0.6);
+    background: var(--card-hover);
+  }
+
+  .pager__dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bronze);
+  }
+
+  .pager__title {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pager,
+    .pager:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .pj {
+      padding: 120px var(--pad-x) 80px;
+    }
+
+    .pj__inner {
+      gap: 36px;
+    }
+
+    .pj__art {
+      padding: 52px 12px 16px;
+      border-radius: 24px;
+    }
+
+    .pj__overview {
+      font-size: 16px;
+    }
+
+    .pj__side {
+      flex-basis: 100%;
+      padding: 22px;
+    }
+
+    .pj__pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pager--next {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

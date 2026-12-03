@@ -1,0 +1,140 @@
+---
+/**
+ * Pill link-button (DESIGN-SPEC §3).
+ * - primary: white bg, dark text, bronze arrow badge ("Let's talk", "More on GitHub")
+ * - accent:  bronze bg, dark text, white arrow badge ("Download CV")
+ * - ghost:   transparent with a thin border; turns bronze on hover
+ */
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'accent' | 'ghost';
+  size?: 'md' | 'lg';
+  icon?: IconName | null;
+  external?: boolean;
+  download?: boolean;
+  class?: string;
+  'aria-label'?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  icon = 'arrow-right',
+  external = false,
+  download = false,
+  class: className,
+  'aria-label': ariaLabel,
+} = Astro.props;
+---
+
+<a
+  class:list={['pill', `pill--${variant}`, `pill--${size}`, { 'pill--plain': !icon }, className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  download={download || undefined}
+  aria-label={ariaLabel}
+>
+  <span class="pill__label"><slot /></span>
+  {
+    icon && (
+      <span class="pill__dot" aria-hidden="true">
+        <Icon name={icon} size={16} />
+      </span>
+    )
+  }
+</a>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    height: 48px;
+    padding: 0 6px 0 22px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .pill--lg {
+    height: 52px;
+    padding-left: 24px;
+    font-size: 15px;
+  }
+
+  .pill--plain {
+    padding: 0 24px;
+  }
+
+  .pill__dot {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-hero);
+    transition: transform 0.2s ease;
+  }
+
+  .pill--lg .pill__dot {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .pill:hover .pill__dot {
+    transform: translateX(3px);
+  }
+
+  .pill--primary {
+    background: var(--white);
+    color: var(--bg-hero);
+  }
+
+  .pill--primary .pill__dot {
+    background: var(--bronze);
+  }
+
+  .pill--accent {
+    background: var(--bronze);
+    color: var(--bg-hero);
+    font-weight: 700;
+  }
+
+  .pill--accent .pill__dot {
+    background: var(--white);
+  }
+
+  .pill--ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .pill--ghost .pill__dot {
+    background: var(--bronze);
+  }
+
+  .pill--ghost:hover {
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill__dot {
+      transition: none;
+    }
+  }
+</style>

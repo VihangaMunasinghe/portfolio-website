@@ -1,0 +1,92 @@
+---
+/**
+ * Slim tool-name ticker at the top of the Tech Stack section: one muted row that drifts
+ * slowly and speeds up a little while you scroll (scripts/marquee.ts).
+ * Decorative (the same tools are listed right below), so the whole band is aria-hidden.
+ */
+import TechIcon from './TechIcon.astro';
+import { skillGroups } from '../../data/skills';
+
+// Unique tools, keeping first occurrence.
+const tools = skillGroups.flatMap((g) => g.items).filter((t, i, all) => all.findIndex((x) => x.name === t.name) === i);
+---
+
+<div class="mq" aria-hidden="true" data-marquee>
+  <div class="mq__row" data-marquee-row data-speed="28" data-dir="-1">
+    <div class="mq__track">
+      {
+        [0, 1].map(() => (
+          <div class="mq__set">
+            {tools.map((t) => (
+              <span class="mq__item">
+                <TechIcon slug={t.icon} name={t.name} size={18} class="mq__icon" />
+                {t.name}
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initMarquee } from '../../scripts/marquee';
+  initMarquee();
+</script>
+
+<style>
+  .mq {
+    padding: 18px 0;
+    border-block: 1px solid var(--line-soft);
+    user-select: none;
+  }
+
+  .mq__row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .mq__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .mq__set {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .mq__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 22px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+
+  .mq__item :global(.mq__icon) {
+    color: var(--bronze);
+    opacity: 0.8;
+    flex: 0 0 auto;
+  }
+
+  @keyframes mq-loop {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* No-JS fallback: a gentle constant loop */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.js)) .mq__track {
+      animation: mq-loop 90s linear infinite;
+    }
+  }
+</style>

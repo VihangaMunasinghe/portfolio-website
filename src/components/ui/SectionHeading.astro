@@ -1,0 +1,43 @@
+---
+/**
+ * Section label + h2. Colours come from the parent `.section--cream` / dark section.
+ * Both lines are split at build time: the label slides up as one line, then the title
+ * rises word by word (stagger continues from the label via `start`).
+ * An optional `after-title` slot (Contact's bronze ".") rises as the final word.
+ */
+import SplitText from './SplitText.astro';
+
+interface Props {
+  label: string;
+  title: string;
+  id?: string;
+  class?: string;
+}
+const { label, title, id, class: className } = Astro.props;
+const wordCount = title.trim().split(/\s+/).length;
+const hasAfter = Astro.slots.has('after-title');
+---
+
+<div class:list={['s-heading', className]}>
+  <p class="s-label" data-split><SplitText text={label} mode="line" /></p>
+  <h2 class="s-title" id={id} data-split style="--split-delay:120ms">
+    <SplitText text={title} />{
+      hasAfter && (
+        <span class="sw" aria-hidden="true">
+          <span class="sw__i" style={`--i:${wordCount}`}>
+            <slot name="after-title" />
+          </span>
+        </span>
+      )
+    }
+  </h2>
+</div>
+
+<style>
+  .s-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+</style>

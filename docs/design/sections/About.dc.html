@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vihanga Munasinghe – About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1E8DC}
+a{color:inherit;text-decoration:none}
+.pill:hover .pill-dot{transform:translateX(3px)}
+.pill-dot{transition:transform .2s ease}
+.icon-btn:hover{border-color:#A8662A;color:#A8662A;transform:translateY(-3px)}
+.icon-btn{transition:transform .25s ease,border-color .25s,color .25s}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@keyframes type{0%{stroke-dasharray:0 80}60%,100%{stroke-dasharray:70 80}}
+@keyframes caret{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes node{0%,100%{fill:#191513}40%{fill:#D29A62}}
+@keyframes steam{0%{transform:translateY(4px);opacity:0}40%{opacity:.6}100%{transform:translateY(-10px);opacity:0}}
+@keyframes pop{0%,15%{opacity:0;transform:scale(.8)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.about-art .flow{stroke-dasharray:4 6;animation:dash 1.4s linear infinite}
+.about-art .typing{animation:type 3.2s steps(10) infinite}
+.about-art .caret{animation:caret 1s steps(1) infinite}
+.about-art .n{animation:node 2.4s ease-in-out infinite}
+.about-art .n2{animation-delay:.4s}.about-art .n3{animation-delay:.8s}
+.about-art .steam{animation:steam 2.8s ease-out infinite}
+.about-art .s2{animation-delay:.9s}.about-art .s3{animation-delay:1.8s}
+.about-art .pop{transform-box:fill-box;transform-origin:center;animation:pop 4s cubic-bezier(.2,.7,.2,1) infinite}
+.about-art .cloud{animation:drift 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.about-art *{animation:none !important}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+}
+@media (max-width:760px){
+#about{padding:88px 20px !important}
+#about h2{margin-bottom:12px !important}
+#about h2 + p{font-size:19px !important}
+.about-art{max-width:420px !important}
+}
+
+#about{position:relative;overflow:hidden}
+#about p b{font-weight:700;color:#A8662A}
+.ab-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(27,23,21,.10) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 50%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 50%,#000 0%,transparent 75%);pointer-events:none}
+.ab-glow{position:absolute;right:-6%;top:50%;width:820px;height:820px;margin-top:-410px;border-radius:50%;background:radial-gradient(circle,rgba(210,154,98,.28) 0%,rgba(210,154,98,0) 62%);pointer-events:none}
+.ab-panel{position:relative;box-shadow:0 40px 80px -40px rgba(60,35,15,.55) !important;border-radius:32px;background:linear-gradient(160deg,#1C1714 0%,#120F0D 100%);border:1px solid rgba(255,255,255,.08);padding:44px 36px 36px;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.ab-panel::before{content:"";position:absolute;inset:-1px;border-radius:32px;padding:1px;background:linear-gradient(140deg,rgba(210,154,98,.55),rgba(210,154,98,0) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.float{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(26,21,19,.92);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);font-size:13.5px;font-weight:600;color:#FFFFFF;box-shadow:0 20px 40px -18px rgba(0,0,0,.8);white-space:nowrap}
+.float small{display:block;font-size:11.5px;font-weight:500;color:#A89A8D;margin-bottom:2px}
+.f1{top:-22px;left:-26px;animation:bob 6s ease-in-out infinite}
+.f2{bottom:-24px;right:-18px;animation:bob 6s ease-in-out -3s infinite}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#D29A62;box-shadow:0 0 0 0 rgba(210,154,98,.6);animation:ping 2s ease-out infinite}
+.chip{transition:transform .25s ease,border-color .25s ease}
+.chip:hover{transform:translateY(-3px);border-color:#A8662A !important}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(210,154,98,.6)}80%,100%{box-shadow:0 0 0 10px rgba(210,154,98,0)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes chipIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes glowMove{from{transform:translateY(-140px) scale(.8)}to{transform:translateY(140px) scale(1.15)}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.ab-panel-wrap{animation:panelIn linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.chip{animation:chipIn linear both;animation-timeline:view();animation-range:entry 5% entry 60%}
+.ab-glow{animation:glowMove linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+}
+}
+@media (prefers-reduced-motion:reduce){.f1,.f2,.live-dot{animation:none !important}}
+@media (max-width:760px){.f1{left:-6px;top:-18px}.f2{right:-6px}.ab-panel{padding:32px 20px 24px}}
+
+/* shared section system */
+.s-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(210,154,98,.28) 0%,rgba(210,154,98,0) 62%);pointer-events:none}
+@keyframes sGlow{from{transform:translateY(-120px) scale(.9)}to{transform:translateY(160px) scale(1.1)}}
+@keyframes sHead{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.s-glow{animation:sGlow linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.s-head{animation:sHead linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+}
+</style>
+</helmet>
+<section id="about" style="color: #1B1715; font-family: 'Plus Jakarta Sans',system-ui,sans-serif; padding: 140px 80px; box-sizing: border-box; background-color: #F1E8DC">
+  <div class="ab-grid" aria-hidden="true"></div>
+  <div class="ab-glow" aria-hidden="true"></div>
+  <div style="position:relative;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:80px;align-items:center">
+
+    <div class="reveal" style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:#A8662A">About Me</div>
+      <h2 class="s-head" style="margin: 0 0 20px 0; font-weight: 700; font-size: clamp(38px,4.2vw,60px); line-height: 1.1; letter-spacing: -1.2px; color: #1B1715">Who I Am?</h2>
+      <p style="margin: 0; font-size: clamp(17px,1.5vw,20px); font-weight: 500; line-height: 1.7; letter-spacing: -.1px; color: #4B4139">I enjoy understanding how things work, exploring new ideas and turning complex problems into working solutions. From building <b>AI-powered systems</b> and <b>intelligent agents</b> to designing <b>backend architectures</b> and developing <b>full-stack applications</b>, I enjoy working across different areas of software engineering. I’m always looking for opportunities to learn, experiment and build something meaningful.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"><span class="chip" style="animation-delay:0.0s;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(27,23,21,.12);font-size:14px;font-weight:600;color:#2A2420"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8662A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"></path><circle cx="12" cy="12" r="3.2"></circle></svg>AI &amp; Agentic Systems</span><span class="chip" style="animation-delay:0.08s;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(27,23,21,.12);font-size:14px;font-weight:600;color:#2A2420"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8662A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="2"></rect><rect x="4" y="14" width="16" height="6" rx="2"></rect><path d="M8 7h.01M8 17h.01"></path></svg>Backend</span><span class="chip" style="animation-delay:0.16s;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(27,23,21,.12);font-size:14px;font-weight:600;color:#2A2420"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8662A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>Full-stack</span><span class="chip" style="animation-delay:0.24s;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(27,23,21,.12);font-size:14px;font-weight:600;color:#2A2420"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8662A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>Mobile</span></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:20px;padding-top:28px;border-top:1px solid rgba(27,23,21,.14)">
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#7A6A5C">Let’s build something<br>meaningful together.</p>
+<div class="links" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+          <a class="icon-btn" href="https://github.com/VihangaMunasinghe" aria-label="GitHub" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(27,23,21,.22);display:flex;align-items:center;justify-content:center;color:#1B1715">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+          </a>
+          <a class="icon-btn" href="https://linkedin.com/in/vihangamunasinghe" aria-label="LinkedIn" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(27,23,21,.22);display:flex;align-items:center;justify-content:center;color:#1B1715">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a class="icon-btn" href="mailto:vihangamunasinghe.official@gmail.com" aria-label="Email" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(27,23,21,.22);display:flex;align-items:center;justify-content:center;color:#1B1715">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+          </a>
+          <a class="pill" href="/docs/Vihanga-Munasinghe-CV.pdf" style="display:flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 22px;border-radius:999px;background:#D29A62;color:#141110;font-size:14px;font-weight:700;margin-left:4px">
+            Download CV
+            <span class="pill-dot" aria-hidden="true" style="width:36px;height:36px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141110" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ab-panel-wrap" style="flex:1 1 440px;min-width:0">
+      <div class="ab-panel">
+        <svg class="about-art" viewBox="0 0 520 330" width="100%" style="display:block;max-width:600px;margin:0 auto" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Line drawing of a developer's desk: a monitor with code and a neural network, a phone approving a sign-in, a cloud syncing data, and a coffee mug on a stack of papers">
+        <path d="M20 292h480M60 292v24M460 292v24" stroke="rgba(255,255,255,.28)" stroke-width="1.4"></path>
+        <g class="cloud"><path d="M406 74h52a15 15 0 0 0 2-30 21 21 0 0 0-40-5 15 15 0 0 0-14 35z" stroke="#D29A62" stroke-width="1.5"></path></g>
+        <path class="flow" d="M428 78C428 96 400 100 372 104M446 78C452 140 440 160 426 204" stroke="#D29A62" stroke-width="1.2"></path>
+        <rect x="112" y="64" width="260" height="168" rx="12" stroke="rgba(255,255,255,.28)" stroke-width="1.5"></rect>
+        <path d="M112 86h260" stroke="rgba(255,255,255,.28)" stroke-width="1.2"></path>
+        <circle cx="126" cy="75" r="3" stroke="rgba(255,255,255,.28)" stroke-width="1.1"></circle><circle cx="137" cy="75" r="3" stroke="rgba(255,255,255,.28)" stroke-width="1.1"></circle><circle cx="148" cy="75" r="3" stroke="rgba(255,255,255,.28)" stroke-width="1.1"></circle>
+        <path d="M250 86v146" stroke="rgba(255,255,255,.28)" stroke-width="1" stroke-dasharray="2 4"></path>
+        <path d="M128 104h20M154 104h44" stroke="#D29A62" stroke-width="2"></path>
+        <path d="M140 120h36M182 120h40" stroke="#E9DED2" stroke-width="2" opacity=".7"></path>
+        <path d="M140 136h26M172 136h56" stroke="rgba(255,255,255,.28)" stroke-width="2"></path>
+        <path d="M152 152h48" stroke="#D29A62" stroke-width="2" opacity=".85"></path>
+        <path d="M152 168h30M188 168h26" stroke="#E9DED2" stroke-width="2" opacity=".7"></path>
+        <path d="M140 184h18" stroke="rgba(255,255,255,.28)" stroke-width="2"></path>
+        <path class="typing" d="M128 200h70" stroke="#D29A62" stroke-width="2"></path>
+        <rect class="caret" x="202" y="194" width="2.5" height="12" fill="#D29A62" stroke="none"></rect>
+        <path d="M128 218h8M140 218h30" stroke="rgba(255,255,255,.28)" stroke-width="1.6" opacity=".7"></path>
+        <g stroke="rgba(255,255,255,.28)" stroke-width="1"><path d="M272 112 312 104M272 112 312 132M272 112 312 160M272 148 312 104M272 148 312 132M272 148 312 160M272 184 312 132M272 184 312 160M272 184 312 104M312 104 352 124M312 132 352 124M312 160 352 124M312 104 352 168M312 132 352 168M312 160 352 168"></path></g>
+        <path class="flow" d="M272 148 312 132 352 124" stroke="#D29A62" stroke-width="1.3"></path>
+        <circle class="n n1" cx="272" cy="112" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle><circle class="n n2" cx="272" cy="148" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle><circle class="n n3" cx="272" cy="184" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle>
+        <circle class="n n2" cx="312" cy="104" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle><circle class="n n3" cx="312" cy="132" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle><circle class="n n1" cx="312" cy="160" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle>
+        <circle class="n n3" cx="352" cy="124" r="5" fill="#D29A62" stroke="#D29A62" stroke-width="1.5"></circle><circle class="n n1" cx="352" cy="168" r="5" fill="#191513" stroke="#D29A62" stroke-width="1.5"></circle>
+        <path d="M232 232v36M198 292c0-14 12-24 34-24s34 10 34 24" stroke="rgba(255,255,255,.28)" stroke-width="1.5"></path>
+        <rect x="400" y="200" width="56" height="92" rx="10" stroke="rgba(255,255,255,.28)" stroke-width="1.5" fill="#191513"></rect>
+        <path d="M420 208h16" stroke="rgba(255,255,255,.28)" stroke-width="1.6"></path>
+        <rect class="pop" x="408" y="224" width="40" height="40" rx="7" stroke="#D29A62" stroke-width="1.3" fill="rgba(210,154,98,.12)"></rect>
+        <path class="pop" d="m420 244 5 5 10-10" stroke="#D29A62" stroke-width="1.8"></path>
+        <path d="M414 276h28" stroke="rgba(255,255,255,.28)" stroke-width="1.2"></path>
+        <rect x="34" y="276" width="78" height="16" rx="3" stroke="rgba(255,255,255,.28)" stroke-width="1.4"></rect>
+        <rect x="40" y="262" width="70" height="14" rx="3" stroke="rgba(255,255,255,.28)" stroke-width="1.4"></rect>
+        <path d="M46 269h22" stroke="#D29A62" stroke-width="1.6"></path>
+        <path d="M52 222h36v32a8 8 0 0 1-8 8H60a8 8 0 0 1-8-8z" stroke="#D29A62" stroke-width="1.5"></path>
+        <path d="M88 230h5a8 8 0 0 1 0 16h-5" stroke="#D29A62" stroke-width="1.5"></path>
+        <path class="steam s1" d="M62 212c-4-6 4-10 0-16" stroke="#E9DED2" stroke-width="1.4" opacity=".6"></path>
+        <path class="steam s2" d="M72 214c-4-6 4-10 0-18" stroke="#E9DED2" stroke-width="1.4" opacity=".6"></path>
+        <path class="steam s3" d="M82 212c-4-6 4-10 0-16" stroke="#E9DED2" stroke-width="1.4" opacity=".6"></path>
+      </svg>
+        
+        
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

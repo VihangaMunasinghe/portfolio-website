@@ -1,0 +1,57 @@
+---
+/**
+ * Build-time text splitting for masked "rise" reveals (no runtime SplitText library).
+ * Renders the plain text for assistive tech (sr-only) plus an aria-hidden visual copy:
+ *   words → each word in its own mask (.sw) with a rising inner span (.sw__i)
+ *   chars → each word is a mask; every letter (.sc) rises on its own
+ *   line  → the whole string in one mask
+ * Every animated span gets --i (its order) for the stagger. The parent element decides
+ * *when* it plays: `data-split` (scroll, via scripts/motion.ts) or a CSS intro animation.
+ */
+interface Props {
+  text: string;
+  mode?: 'words' | 'chars' | 'line';
+  /** Put each word on its own line (hero name). */
+  stack?: boolean;
+  /** Offset for --i, to continue a stagger across several SplitText blocks. */
+  start?: number;
+}
+
+const { text, mode = 'words', stack = false, start = 0 } = Astro.props;
+const words = text.trim().split(/\s+/);
+
+let n = start;
+const parts = words.map((word) => ({
+  word,
+  i: mode === 'chars' ? n : n++,
+  chars:
+    mode === 'chars'
+      ? Array.from(word).map((c) => ({ c, i: n++ }))
+      : [],
+}));
+---
+
+<span class="sr-only">{text}</span><span class:list={['split__vis', { 'split__vis--stack': stack }]} aria-hidden="true">{
+    mode === 'line' ? (
+      <span class="sw"><span class="sw__i" style={`--i:${start}`}>{text}</span></span>
+    ) : (
+      parts.map((p, wi) => (
+        <>
+          <span class="sw">
+            {mode === 'chars' ? (
+              p.chars.map((ch) => (
+                <span class="sc" style={`--i:${ch.i}`}>
+                  {ch.c}
+                </span>
+              ))
+            ) : (
+              <span class="sw__i" style={`--i:${p.i}`}>
+                {p.word}
+              </span>
+            )}
+          </span>
+          {wi < parts.length - 1 && ' '}
+        </>
+      ))
+    )
+  }</span>

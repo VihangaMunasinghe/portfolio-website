@@ -1,0 +1,529 @@
+---
+/**
+ * Project details modal (Works.dc.html `.m-overlay` / `.m-panel`), built on a native
+ * <dialog> + showModal(): top layer, inert background, `cancel` on Esc.
+ * Every project's panel is pre-rendered (hidden); scripts/projects.ts shows one at a time,
+ * handles prev/next (over all projects, like the design), focus and scroll lock.
+ */
+import ProjectArt from './ProjectArt.astro';
+import Icon from './Icon.astro';
+import Tag from './Tag.astro';
+import { projects } from '../../data/projects';
+import { sections } from '../../data/sections';
+
+const t = sections.modal;
+const n = projects.length;
+---
+
+<dialog class="m" id="project-modal" aria-labelledby={`m-title-${projects[0]?.slug ?? ''}`}>
+  <div class="m-panel">
+    <button class="m-x" type="button" data-modal-close aria-label={t.close}>
+      <Icon name="close" size={18} />
+    </button>
+
+    {
+      projects.map((p, i) => {
+        const next = projects[(i + 1) % n];
+        return (
+          <article class="m-item" data-modal-item={i} aria-labelledby={`m-title-${p.slug}`} hidden>
+            <div class="m-hero">
+              <div class="m-glow" aria-hidden="true" />
+              <ProjectArt art={p.art} class="m-art" manualDraw />
+              <span class="m-badge">{p.badge}</span>
+            </div>
+
+            <div class="m-body">
+              <header class="m-head">
+                <p class="m-meta">
+                  {p.category} · {p.period}
+                </p>
+                <h3 class="m-title" id={`m-title-${p.slug}`}>
+                  {p.title}
+                </h3>
+                {p.subtitle && <p class="m-sub">{p.subtitle}</p>}
+                {p.overview.map((para) => (
+                  <p class="m-overview">{para}</p>
+                ))}
+              </header>
+
+              <div class="m-cols">
+                <div class="m-highlights">
+                  <h4 class="m-label">{p.highlightsLabel}</h4>
+                  <ul class="m-list" role="list">
+                    {p.highlights.map((h) => (
+                      <li>
+                        <Icon name="check" size={18} class="m-check" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <aside class="m-side">
+                  <div class="m-block">
+                    <h4 class="m-label">{t.contribution}</h4>
+                    <p class="m-contrib">{p.contribution}</p>
+                  </div>
+                  {p.domains.length > 0 && (
+                    <div class="m-block">
+                      <h4 class="m-label">{t.domains}</h4>
+                      <ul class="m-tags" role="list">
+                        {p.domains.map((d) => (
+                          <li>
+                            <Tag accent>{d}</Tag>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div class="m-block">
+                    <h4 class="m-label">{t.stack}</h4>
+                    <ul class="m-tags" role="list">
+                      {p.stack.map((s) => (
+                        <li>
+                          <Tag>{s}</Tag>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="m-actions">
+                    {p.links.map((l) => (
+                      <a class="m-link m-link--accent" href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                        <span class="m-link__dot" aria-hidden="true">
+                          <Icon name="arrow-up-right" size={16} />
+                        </span>
+                      </a>
+                    ))}
+                    <a class="m-link m-link--ghost" href={`/projects/${p.slug}/`}>
+                      {t.permalink}
+                      <span class="m-link__dot" aria-hidden="true">
+                        <Icon name="arrow-right" size={16} />
+                      </span>
+                    </a>
+                  </div>
+                </aside>
+              </div>
+
+              <footer class="m-foot">
+                <button class="m-nav" type="button" data-modal-prev>
+                  <Icon name="arrow-left" size={16} />
+                  <span>{t.previous}</span>
+                </button>
+                <p class="m-counter" aria-live="polite">{t.counter(i + 1, n)}</p>
+                <button class="m-nav m-nav--next" type="button" data-modal-next>
+                  <span>{t.next(next?.title ?? '')}</span>
+                  <Icon name="arrow-right" size={16} />
+                </button>
+              </footer>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</dialog>
+
+<style>
+  /* The dialog is a full-viewport transparent layer; .m-panel is the visible card. */
+  .m {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 32px;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .m[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m::backdrop {
+    background: rgba(8, 6, 5, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .m-panel {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 28px;
+    background: #1a1614;
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  .m-x {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(20, 17, 16, 0.7);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      color 0.25s,
+      transform 0.35s var(--ease-out);
+  }
+
+  .m-x:hover {
+    background: var(--bronze);
+    color: var(--bg-hero);
+    transform: rotate(90deg);
+  }
+
+  .m-hero {
+    position: relative;
+    height: 280px;
+    padding: 56px 40px 20px;
+    overflow: hidden;
+    background: #110e0d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .m-glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(210, 154, 98, 0.32) 0%, rgba(210, 154, 98, 0) 62%);
+  }
+
+  .m-hero :global(.m-art) {
+    position: relative;
+  }
+
+  .m-badge {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a89a8d;
+    background: rgba(20, 17, 16, 0.7);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-pill);
+    padding: 6px 12px;
+    line-height: 1.4;
+  }
+
+  .m-body {
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .m-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .m-meta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bronze);
+  }
+
+  .m-title {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+  }
+
+  .m-sub {
+    font-size: clamp(15px, 1.5vw, 18px);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--white);
+  }
+
+  .m-overview {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--body);
+  }
+
+  .m-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    align-items: flex-start;
+  }
+
+  .m-highlights {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .m-label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .m-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .m-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e2d6c8;
+  }
+
+  .m-list :global(.m-check) {
+    flex: 0 0 18px;
+    margin-top: 3px;
+    color: var(--bronze);
+  }
+
+  .m-side {
+    flex: 1 1 260px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 22px;
+    border-radius: 20px;
+    background: #110e0d;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .m-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .m-contrib {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--white);
+  }
+
+  .m-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .m-tags :global(.tag:not(.tag--accent)) {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .m-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .m-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    height: 48px;
+    padding: 0 6px 0 20px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .m-link__dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-hero);
+    transition: transform 0.2s ease;
+  }
+
+  .m-link:hover .m-link__dot {
+    transform: translateX(3px);
+  }
+
+  .m-link--accent {
+    background: var(--bronze);
+    color: var(--bg-hero);
+  }
+
+  .m-link--accent .m-link__dot {
+    background: var(--white);
+  }
+
+  .m-link--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .m-link--ghost .m-link__dot {
+    background: var(--bronze);
+  }
+
+  .m-link--ghost:hover {
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+
+  .m-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .m-counter {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .m-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 0.25s,
+      color 0.25s,
+      background 0.25s;
+  }
+
+  .m-nav:hover {
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+
+  .m-nav--next {
+    background: var(--white);
+    color: var(--bg-hero);
+    border-color: var(--white);
+  }
+
+  /* Entrance */
+  @keyframes m-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes m-rise {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .m[open]::backdrop {
+      animation: m-fade 0.3s ease both;
+    }
+    .m[open] .m-panel {
+      animation: m-rise 0.5s var(--ease-out) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m-x,
+    .m-x:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .m {
+      padding: 10px;
+    }
+    .m[open] {
+      align-items: flex-end;
+    }
+    .m-panel {
+      max-height: calc(100vh - 20px);
+      max-height: calc(100dvh - 20px);
+      border-radius: 24px;
+    }
+    .m-hero {
+      height: 200px;
+      padding: 52px 12px 10px;
+    }
+    .m-body {
+      padding: 24px 20px;
+      gap: 22px;
+    }
+    .m-overview {
+      font-size: 15.5px;
+    }
+    .m-nav {
+      height: 44px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+    .m-nav span {
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+</style>

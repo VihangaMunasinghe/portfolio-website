@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vihanga Munasinghe – Experience</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0C0B}
+a{color:inherit;text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+.row{transition:background .35s,border-color .35s}
+.row:hover{background:#1D1917 !important;border-color:rgba(210,154,98,.35) !important}
+.row .dot{transition:background .3s,transform .3s}
+.row:hover .dot{background:#D29A62 !important;transform:scale(1.15)}
+.row .org{transition:color .3s}
+.row:hover .org{color:#D29A62}
+.now::after{content:"";position:absolute;inset:0;border-radius:50%;background:#D29A62;animation:ping 2s cubic-bezier(.2,.7,.2,1) infinite}
+.line-fill{transform-origin:top}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+.line-fill{animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 70%}
+}
+}
+@media (prefers-reduced-motion:reduce){.now::after{animation:none}}
+@media (max-width:760px){
+#experience{padding:88px 20px !important}
+.row{grid-template-columns:20px minmax(0,1fr) !important;column-gap:16px !important;row-gap:6px;padding:18px 0 !important}
+.row .date{grid-column:2;grid-row:1;padding:0 !important;font-size:13px !important;color:#D29A62 !important}
+.row .dotcol{grid-column:1;grid-row:1 / span 2;padding-top:4px !important}
+.row > div:last-child{grid-column:2;grid-row:2}
+.row h3{font-size:19px !important}
+.tl{left:9px !important;top:28px !important;bottom:28px !important}
+}
+
+.ex-glow{position:absolute;left:12%;top:0;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(210,154,98,.13) 0%,rgba(210,154,98,0) 62%);pointer-events:none}
+#experience > div:not(.ex-glow){position:relative}
+@keyframes rowIn{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes lineDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes exGlow{from{transform:translateY(-100px)}to{transform:translateY(700px)}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.row.reveal{animation:rowIn linear backwards !important;animation-timeline:view() !important;animation-range:entry 0% entry 55% !important}
+.line-fill{transform-origin:top;animation:lineDraw linear both;animation-timeline:view();animation-range:entry 20% exit 40%}
+.ex-glow{animation:exGlow linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+}
+}
+
+/* shared section system */
+.s-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(210,154,98,.13) 0%,rgba(210,154,98,0) 62%);pointer-events:none}
+@keyframes sGlow{from{transform:translateY(-120px) scale(.9)}to{transform:translateY(160px) scale(1.1)}}
+@keyframes sHead{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.s-glow{animation:sGlow linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.s-head{animation:sHead linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+}
+.xm summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;font-weight:600;color:#D29A62;width:max-content;padding:2px 0}
+.xm summary::-webkit-details-marker{display:none}
+.xm summary svg{transition:transform .3s ease}
+.xm[open] summary svg{transform:rotate(180deg)}
+.xm .xm-c{display:none}.xm[open] .xm-o{display:none}.xm[open] .xm-c{display:inline}
+.xm[open] summary{margin-bottom:8px}
+.xm summary:hover{color:#FFFFFF}
+</style>
+</helmet>
+<section id="experience" style="color: #FFFFFF; font-family: 'Plus Jakarta Sans',system-ui,sans-serif; padding: 140px 80px; box-sizing: border-box; position:relative; overflow:hidden; background: #0E0C0B">
+  <div class="ex-glow" aria-hidden="true"></div>
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:64px">
+
+    <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:20px;flex:1 1 420px;min-width:0">
+        <div style="font-size:20px;font-weight:600;color:#D29A62">Experience</div>
+        <h2 class="s-head" style="margin:0;font-weight:700;font-size:clamp(38px,4.2vw,60px);line-height:1.1;letter-spacing:-1.2px">Where I’ve made an impact</h2>
+      </div>
+      
+    </div>
+
+    <div style="position:relative">
+      <div class="tl" aria-hidden="true" style="position:absolute;top:34px;bottom:34px;left:calc(200px + 28px + 13px);width:2px;background:rgba(255,255,255,.1)">
+        <div class="line-fill" style="position:absolute;inset:0;background:linear-gradient(180deg,#D29A62,rgba(210,154,98,.25))"></div>
+      </div>
+
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
+
+        <li class="row reveal" style="display:grid;grid-template-columns:200px 28px minmax(0,1fr);column-gap:28px;padding:28px 28px 28px 0;border-radius:24px;border:1px solid transparent">
+          <div class="date" style="padding-left:28px;font-size:14px;font-weight:600;color:#B3A598;line-height:1.5;padding-top:4px">Mar 2025 – Sep 2025</div>
+          <div class="dotcol" style="display:flex;justify-content:center;padding-top:6px"><span class="dot" style="width:16px;height:16px;border-radius:50%;background:#141110;border:3px solid #D29A62;box-sizing:border-box;display:block"></span></div>
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+              <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.3px">Vice President, Technology</h3>
+              <span class="org" style="font-size:16px;font-weight:600;color:#FFFFFF">IDEALIZE 2025 · AIESEC in Colombo South</span>
+            </div>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Planned the technical structure and overall flow of a national innovation competition.</li>
+              <li>Led technical planning and coordination as part of the organizing committee.</li>
+            </ul>
+            <details class="xm"><summary><span class="xm-o">Show 1 more</span><span class="xm-c">Show less</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Worked on establishing the technical foundation needed to deliver the competition successfully.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+
+        <li class="row reveal" style="display:grid;grid-template-columns:200px 28px minmax(0,1fr);column-gap:28px;padding:28px 28px 28px 0;border-radius:24px;border:1px solid transparent">
+          <div class="date" style="padding-left:28px;font-size:14px;font-weight:600;color:#B3A598;line-height:1.5;padding-top:4px">Aug 2025 – Aug 2026</div>
+          <div class="dotcol" style="display:flex;justify-content:center;padding-top:6px"><span class="dot" style="width:16px;height:16px;border-radius:50%;background:#141110;border:3px solid #D29A62;box-sizing:border-box;display:block"></span></div>
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+              <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.3px">Technical Lead</h3>
+              <span class="org" style="font-size:16px;font-weight:600;color:#FFFFFF">&lt;/ Dev.Team &gt; · AIESEC Sri Lanka</span>
+            </div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#E9DED2;font-weight:500">Started as an SRE/DevOps contributor and later transitioned into the Technical Lead role.</p>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Worked on cloud platform management, maintenance and operational support for AIESEC Sri Lanka’s internal systems.</li>
+              <li>Contributed to infrastructure reliability and DevOps-related activities during the first half of the tenure.</li>
+            </ul>
+            <details class="xm"><summary><span class="xm-o">Show 1 more</span><span class="xm-c">Show less</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Took on technical leadership responsibilities during the second half, guiding the team’s technical work and supporting project delivery.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+
+        <li class="row reveal" style="display:grid;grid-template-columns:200px 28px minmax(0,1fr);column-gap:28px;padding:28px 28px 28px 0;border-radius:24px;border:1px solid transparent">
+          <div class="date" style="padding-left:28px;font-size:14px;font-weight:600;color:#B3A598;line-height:1.5;padding-top:4px">Nov 2025 – May 2026</div>
+          <div class="dotcol" style="display:flex;justify-content:center;padding-top:6px"><span class="dot" style="width:16px;height:16px;border-radius:50%;background:#141110;border:3px solid #D29A62;box-sizing:border-box;display:block"></span></div>
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+              <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.3px">Software Engineer Intern</h3>
+              <span class="org" style="font-size:16px;font-weight:600;color:#FFFFFF">Choreo Labs (formerly WSO2)</span>
+              <span style="font-size:13px;color:#8C7F75">Colombo, Sri Lanka</span>
+            </div>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Re-architected push notifications in WSO2 Identity Server and Asgardeo to support concurrent multi-provider delivery.</li>
+              <li>Integrated AWS SNS to orchestrate Baidu, ADM and WNS delivery channels, addressing regional and platform-specific restrictions.</li>
+            </ul>
+            <details class="xm"><summary><span class="xm-o">Show 2 more</span><span class="xm-c">Show less</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Designed and developed a modular Flutter SDK for push-based multi-factor authentication and device registration.</li>
+              <li>Built an extensible provider architecture and a reference application demonstrating secure one-tap verification.</li>
+              </ul>
+            </details>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="font-size:12px;font-weight:500;color:#E9DED2;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px">Java</span>
+              <span style="font-size:12px;font-weight:500;color:#E9DED2;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px">AWS SNS</span>
+              <span style="font-size:12px;font-weight:500;color:#E9DED2;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px">Dart</span>
+              <span style="font-size:12px;font-weight:500;color:#E9DED2;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px">Flutter</span>
+              <span style="font-size:12px;font-weight:500;color:#E9DED2;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px">Identity &amp; Access Management</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="row reveal" style="display:grid;grid-template-columns:200px 28px minmax(0,1fr);column-gap:28px;padding:28px 28px 28px 0;border-radius:24px;border:1px solid transparent">
+          <div class="date" style="padding-left:28px;font-size:14px;font-weight:600;color:#B3A598;line-height:1.5;padding-top:4px">2026</div>
+          <div class="dotcol" style="display:flex;justify-content:center;padding-top:6px"><span class="dot now" style="position:relative;width:16px;height:16px;border-radius:50%;background:#141110;border:3px solid #D29A62;box-sizing:border-box;display:block"></span></div>
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px">
+              <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.3px">Program Committee Lead</h3>
+              <span class="org" style="font-size:16px;font-weight:600;color:#FFFFFF">Hit the Grounds 2026 · University of Moratuwa</span>
+            </div>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Led a six-member program committee alongside another committee lead for the annual cricket tournament organized by the Department of Computer Science and Engineering.</li>
+              <li>Coordinated the tournament program involving 28 teams and more than 50 matches.</li>
+            </ul>
+            <details class="xm"><summary><span class="xm-o">Show 3 more</span><span class="xm-c">Show less</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;color:#C9BCAE">
+              <li>Managed match scheduling, tournament rules and cricket equipment arrangements.</li>
+              <li>Coordinated trophy arrangements, ground and pitch preparation, and umpire handling.</li>
+              <li>Organized additional entertainment activities, including fun games and fireworks.</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

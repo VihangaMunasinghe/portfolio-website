@@ -1,0 +1,38 @@
+---
+/** Tech logo (simple-icons path, or the design's cloud outline when the slug is unknown). */
+import { getTechIcon } from '../../utils/tech';
+
+interface Props {
+  slug: string;
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { slug, name, size = 36, class: className } = Astro.props;
+const { path } = getTechIcon(slug, name);
+---
+
+{
+  path ? (
+    <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={path} />
+    </svg>
+  ) : (
+    <svg
+      class={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z" />
+    </svg>
+  )
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vihanga Munasinghe – Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141110}
+a{color:inherit;text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.spin{animation:spin 18s linear infinite;transform-origin:center}
+.track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.live{animation:blink 1.6s ease-in-out infinite}
+.badge:hover .spin{animation-duration:6s}
+.badge .core{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+.badge:hover .core{transform:rotate(-45deg) scale(1.08);background:#FFFFFF}
+.copy:hover{border-color:#D29A62 !important;color:#D29A62}
+.copy{transition:border-color .25s,color .25s}
+.lr::before{content:"";position:absolute;inset:0;background:#D29A62;transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.lr:hover::before{transform:scaleY(1)}
+.lr span{transition:color .35s,transform .5s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s}
+.lr:hover .lr-n,.lr:hover .lr-l,.lr:hover .lr-v{color:#141110 !important}
+.lr:hover .lr-v{transform:translateX(12px)}
+.lr:hover .lr-i{background:#141110 !important;color:#D29A62 !important;transform:rotate(-8deg) scale(1.06)}
+.lr:hover .lr-a{background:#141110;color:#D29A62 !important;border-color:#141110 !important;transform:rotate(45deg)}
+@media (max-width:760px){
+.ct-wrap{padding:88px 20px 64px 20px !important;gap:40px !important}
+.badge{width:140px !important;height:140px !important;flex-basis:140px !important}
+.badge svg.spin{width:140px !important;height:140px !important}
+.badge .core{width:64px !important;height:64px !important;margin:-32px 0 0 -32px !important}
+.lr{grid-template-columns:40px minmax(0,1fr) 40px !important;gap:14px !important;padding:20px 4px !important}
+.lr-n{display:none !important}
+.lr-l{font-size:0 !important;gap:0 !important}
+.lr-v{font-size:15px !important;word-break:normal !important;overflow-wrap:normal !important}
+.lr-a{width:40px !important;height:40px !important}
+.ft{padding:28px 20px 36px 20px !important;flex-direction:column;align-items:flex-start !important}
+}
+.fl:hover{color:#D29A62}
+.top:hover{background:#D29A62 !important;color:#141110 !important;border-color:#D29A62 !important}
+.top{transition:background .25s,color .25s,border-color .25s}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+}
+@media (prefers-reduced-motion:reduce){.spin,.track,.live{animation:none}}
+.logo .logo-ic{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.logo:hover .logo-ic{transform:rotate(-12deg) scale(1.06)}
+@keyframes bigC{from{opacity:0;transform:scale(.7) translateY(60px);letter-spacing:-12px}to{opacity:1;transform:none;letter-spacing:-5px}}
+@keyframes ctGlow{from{transform:scale(.6);opacity:.3}to{transform:scale(1.1);opacity:1}}
+
+/* shared section system */
+.s-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(210,154,98,.13) 0%,rgba(210,154,98,0) 62%);pointer-events:none}
+@keyframes sGlow{from{transform:translateY(-120px) scale(.9)}to{transform:translateY(160px) scale(1.1)}}
+@keyframes sHead{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.s-glow{animation:sGlow linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.s-head{animation:sHead linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+}
+</style>
+</helmet>
+<section id="contact" style="position:relative;background:linear-gradient(180deg,#14100E 0%,#1C1613 50%,#14100E 100%);color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;overflow:hidden">
+
+  <div class="s-glow" aria-hidden="true" style="left:50%;margin-left:-450px;top:-10%"></div>
+  <div class="ct-wrap" style="position:relative;max-width:1280px;margin:0 auto;padding:130px 80px 100px 80px;display:flex;flex-direction:column;gap:56px">
+
+    <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px">
+      <div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:#D29A62">
+          Contact
+        </div>
+        <h2 class="s-head" style="margin:0;font-weight:700;font-size:clamp(44px,5.6vw,84px);line-height:1.04;letter-spacing:-2px">Let’s connect<span style="color:#D29A62">.</span></h2>
+        
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px">
+          <button class="copy" type="button" onClick="{{copy}}" aria-live="polite" style="height:56px;padding:0 22px;border-radius:999px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.22);font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            {{copyLabel}}
+          </button><a class="pill-cv" href="/docs/Vihanga-Munasinghe-CV.pdf" style="height:56px;padding:0 24px;border-radius:999px;background:#D29A62;color:#141110;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px">Download CV</a>
+        </div>
+      </div>
+
+      <a class="badge" href="mailto:vihangamunasinghe.official@gmail.com" aria-label="Email me – open to opportunities" style="position:relative;width:200px;height:200px;flex:0 0 200px;display:block">
+        <svg class="spin" aria-hidden="true" viewBox="0 0 200 200" width="200" height="200" style="position:absolute;inset:0">
+          <defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"></path></defs>
+          <text font-size="12.5" font-weight="700" letter-spacing="1" fill="#E9DED2"><textPath href="#circ">OPEN TO OPPORTUNITIES • OPEN TO OPPORTUNITIES • </textPath></text>
+        </svg>
+        <span class="core" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#D29A62;display:flex;align-items:center;justify-content:center">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+        </span>
+      </a>
+    </div>
+
+    <ul class="reveal" style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)">
+      <li style="border-bottom:1px solid rgba(255,255,255,.12)"><a class="lr" href="mailto:vihangamunasinghe.official@gmail.com" style="position:relative;display:grid;grid-template-columns:56px 220px minmax(0,1fr) 52px;align-items:center;gap:16px;padding:26px 20px;overflow:hidden;border-radius:2px"><span class="lr-n" style="position:relative;font-size:13px;font-weight:700;color:#D29A62">01</span><span class="lr-l" style="position:relative;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#8C7F75"><span class="lr-i" aria-hidden="true" style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:rgba(210,154,98,.14);color:#D29A62;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span>Email</span><span class="lr-v" style="position:relative;font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-.5px;color:#FFFFFF;overflow-wrap:anywhere">vihangamunasinghe.official<wbr>@gmail.com</span><span class="lr-a" aria-hidden="true" style="position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></a></li>
+      <li style="border-bottom:1px solid rgba(255,255,255,.12)"><a class="lr" href="https://linkedin.com/in/vihangamunasinghe" style="position:relative;display:grid;grid-template-columns:56px 220px minmax(0,1fr) 52px;align-items:center;gap:16px;padding:26px 20px;overflow:hidden;border-radius:2px"><span class="lr-n" style="position:relative;font-size:13px;font-weight:700;color:#D29A62">02</span><span class="lr-l" style="position:relative;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#8C7F75"><span class="lr-i" aria-hidden="true" style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:rgba(210,154,98,.14);color:#D29A62;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></span>LinkedIn</span><span class="lr-v" style="position:relative;font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-.5px;color:#FFFFFF;overflow-wrap:anywhere">linkedin.com/in/<wbr>vihangamunasinghe</span><span class="lr-a" aria-hidden="true" style="position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></a></li>
+      <li style="border-bottom:1px solid rgba(255,255,255,.12)"><a class="lr" href="https://github.com/VihangaMunasinghe" style="position:relative;display:grid;grid-template-columns:56px 220px minmax(0,1fr) 52px;align-items:center;gap:16px;padding:26px 20px;overflow:hidden;border-radius:2px"><span class="lr-n" style="position:relative;font-size:13px;font-weight:700;color:#D29A62">03</span><span class="lr-l" style="position:relative;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#8C7F75"><span class="lr-i" aria-hidden="true" style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:rgba(210,154,98,.14);color:#D29A62;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg></span>GitHub</span><span class="lr-v" style="position:relative;font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-.5px;color:#FFFFFF;overflow-wrap:anywhere">github.com/<wbr>VihangaMunasinghe</span><span class="lr-a" aria-hidden="true" style="position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></a></li>
+    </ul>
+  </div>
+
+  
+
+  <footer class="ft" style="max-width:1280px;margin:0 auto;padding:40px 80px 48px 80px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+    <a class="logo" href="#top" aria-label="Vihanga Munasinghe, home" style="display:flex;align-items:center;gap:12px;line-height:1">
+      <svg class="logo-ic" aria-hidden="true" width="36" height="36" style="display:block;flex:0 0 36px" viewBox="0 0 40 40" fill="none"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#D29A62"></rect><path d="M9.0 12.0 L14.6 28.0 L20.2 12.0 L25.6 22.5 L31.0 12.0 L31.0 28.0" stroke="#141110" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="wm" style="display:inline-flex;align-items:baseline;font-family:'Space Grotesk',system-ui,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#FFFFFF"><span style="letter-spacing: -0.96px">Vihanga</span></span>
+    </a>
+    <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:28px;font-size:14px;font-weight:500;color:#D8CBBB">
+      <a class="fl" href="#about">About</a><a class="fl" href="#works">Works</a><a class="fl" href="#experience">Experience</a><a class="fl" href="#stack">Tech Stack</a><a class="fl" href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:18px">
+      <span style="font-size:13px;color:#8C7F75">© 2026 Vihanga Munasinghe</span>
+      <a class="top" href="#top" aria-label="Back to top" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m6 11 6-6 6 6"></path></svg>
+      </a>
+    </div>
+  </footer>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { copied: false }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    return {
+      copyLabel: this.state.copied ? 'Copied!' : 'Copy email',
+      copy: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText('vihangamunasinghe.official@gmail.com'); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ copied: false }), 2000);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

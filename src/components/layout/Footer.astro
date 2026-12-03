@@ -1,0 +1,110 @@
+---
+/**
+ * Footer: logo, nav, © year, back-to-top (Contact.dc.html `.ft`). It continues the Contact
+ * section's warm background, which ends on #14100E, so the two read as one block.
+ */
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import { navigation } from '../../data/navigation';
+import { profile } from '../../data/profile';
+import { sections } from '../../data/sections';
+
+interface Props {
+  isHome?: boolean;
+}
+const { isHome = false } = Astro.props;
+const href = (h: string) => (isHome || !h.startsWith('#') ? h : `/${h}`);
+const year = new Date().getFullYear();
+---
+
+<footer class="ft">
+  <div class="ft__inner">
+    <Logo href={isHome ? '#top' : '/'} />
+    <nav class="ft__nav" aria-label={sections.common.footerNav}>
+      {navigation.map((n) => <a class="ft__link" href={href(n.href)}>{n.label}</a>)}
+    </nav>
+    <div class="ft__end">
+      <span class="ft__copy">© {year} {profile.name}</span>
+      <a class="ft__top" href="#top" aria-label={sections.common.backToTop}>
+        <Icon name="arrow-up" size={16} />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    background: #14100e;
+    padding: 0 var(--pad-x);
+  }
+
+  .ft__inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 40px 0 48px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .ft__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #d8cbbb;
+  }
+
+  .ft__link {
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+
+  .ft__link:hover {
+    color: var(--bronze);
+  }
+
+  .ft__end {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .ft__copy {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .ft__top {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition:
+      background 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .ft__top:hover {
+    background: var(--bronze);
+    color: var(--bg-hero);
+    border-color: var(--bronze);
+  }
+
+  @media (max-width: 760px) {
+    .ft__inner {
+      padding: 28px 0 36px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vihanga Munasinghe | Software Engineer &amp; AI Developer</title>
+<meta name="description" content="Software Engineer specializing in AI and full-stack development. Building intelligent systems, agentic architectures and scalable software solutions.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141110}
+a{color:inherit;text-decoration:none}
+.nav a.lnk:hover{color:#D29A62}
+.pill:hover .pill-dot{transform:translateX(3px)}
+.pill-dot{transition:transform .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes zoomOut{from{transform:scale(1.12);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes riseIn{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes ringPulse{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:no-preference){
+.a-nav{animation:fadeDown .8s cubic-bezier(.2,.7,.2,1) .1s both}
+.a-photo{animation:zoomOut 1.8s cubic-bezier(.2,.7,.2,1) both}
+.a-1{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.a-2{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .5s both}
+.a-name{animation:riseIn 1.1s cubic-bezier(.2,.7,.2,1) .65s both}
+.a-ring{animation:ringPulse 2.6s ease-in-out 1.5s infinite}
+.roles-track{animation:roles 15.6s cubic-bezier(.7,0,.2,1) 1.2s infinite}
+}
+@keyframes roles{0.00%,12.82%{transform:translateY(0.0000%)}16.67%,29.49%{transform:translateY(-14.2857%)}33.33%,46.15%{transform:translateY(-28.5714%)}50.00%,62.82%{transform:translateY(-42.8571%)}66.67%,79.49%{transform:translateY(-57.1429%)}83.33%,96.15%{transform:translateY(-71.4286%)}100%{transform:translateY(-85.7143%)}}
+.roles{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.m-menu{animation:menuIn .3s cubic-bezier(.2,.7,.2,1) both}
+.mm:hover{background:rgba(255,255,255,.05)}
+@media (max-width:860px){
+.nav-links{display:none !important}
+.menu-btn{display:flex !important}
+.nav{padding:20px 20px 0 20px !important}
+.nav .pill{display:none !important}
+.hero{min-height:830px !important}
+.photo-wrap{width:100% !important}
+.photo-wrap img{object-position:50% 12% !important}
+.shade{background:linear-gradient(180deg,rgba(20,17,16,.75) 0%,rgba(20,17,16,.05) 22%,rgba(20,17,16,.15) 42%,rgba(20,17,16,.88) 66%,#141110 80%) !important}
+.copy{padding:400px 20px 0 20px !important}
+.copy h1{font-size:clamp(26px,7.6vw,40px) !important;letter-spacing:-.8px !important}
+.a-name{font-size:13vw !important;white-space:normal !important;line-height:.92 !important;padding:0 20px 28px 20px !important}
+}
+.logo .logo-ic{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.logo:hover .logo-ic{transform:rotate(-12deg) scale(1.06)}
+@keyframes heroOut{from{transform:scale(1)}to{transform:scale(1.22) translateY(6%)}}
+@keyframes heroDark{from{opacity:0}to{opacity:1}}
+@keyframes copyOut{from{transform:none;opacity:1}to{transform:translateY(-90px);opacity:0}}
+@keyframes nameOut{from{transform:none}to{transform:translateY(-12vh) scale(.94);opacity:.0}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.photo-wrap{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.hero-dark{animation:heroDark linear both;animation-timeline:view();animation-range:exit 10% exit 100%}
+.copy{animation:copyOut linear both;animation-timeline:view();animation-range:exit 0% exit 55%}
+}
+}
+</style>
+</helmet>
+<section class="hero" style="position: relative; overflow: hidden; min-height: 900px; color: #FFFFFF; font-family: 'Plus Jakarta Sans',system-ui,sans-serif; box-sizing: border-box; background-color: #141110">
+
+  <div class="photo-wrap" style="position:absolute;top:0;right:0;bottom:0;width:58%">
+    <img class="a-photo" src="/_blob/adcee9c5c75a207cf7d6b7972f681820" alt="Vihanga Munasinghe in a light grey suit, smiling" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block">
+    <div class="shade" aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,#141110 0%,rgba(20,17,16,.92) 16%,rgba(20,17,16,.15) 52%,rgba(20,17,16,0) 70%),linear-gradient(0deg,#141110 0%,rgba(20,17,16,.8) 20%,rgba(20,17,16,0) 45%),linear-gradient(180deg,rgba(20,17,16,.7) 0%,rgba(20,17,16,0) 15%),rgba(20,17,16,.18)"></div>
+  </div>
+
+  <div class="hero-dark" aria-hidden="true" style="position:absolute;inset:0;z-index:4;background:#0E0C0B;opacity:0;pointer-events:none"></div>
+
+  <header class="nav a-nav" style="position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 80px 0 80px">
+    <a class="logo" href="#top" aria-label="Vihanga Munasinghe, home" style="display:flex;align-items:center;gap:12px;line-height:1">
+      <svg class="logo-ic" aria-hidden="true" width="36" height="36" style="display:block;flex:0 0 36px" viewBox="0 0 40 40" fill="none"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#D29A62"></rect><path d="M9.0 12.0 L14.6 28.0 L20.2 12.0 L25.6 22.5 L31.0 12.0 L31.0 28.0" stroke="#141110" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="wm" style="display:inline-flex;align-items:baseline;font-family:'Space Grotesk',system-ui,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#FFFFFF">Vihanga</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary" style="display:flex;gap:34px;font-size:15px;font-weight:500">
+      <a class="lnk" href="#about">About</a>
+      <a class="lnk" href="#works">Works</a>
+      <a class="lnk" href="#experience">Experience</a>
+      <a class="lnk" href="#stack">Tech Stack</a>
+      <a class="lnk" href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-label="Menu" style="display:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,17,16,.6);color:#FFFFFF;align-items:center;justify-content:center;cursor:pointer;padding:0">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+    </button>
+    <a class="pill" href="#contact" style="display:flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 22px;border-radius:999px;background:#FFFFFF;color:#141110;font-size:14px;font-weight:600">
+      Let’s talk
+      <span class="pill-dot" aria-hidden="true" style="width:36px;height:36px;border-radius:50%;background:#D29A62;display:flex;align-items:center;justify-content:center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141110" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+      </span>
+    </a>
+  </header>
+
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+    <nav class="m-menu" aria-label="Mobile" style="position:absolute;z-index:20;top:92px;left:16px;right:16px;padding:10px;border-radius:24px;background:#1D1917;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px -20px rgba(0,0,0,.7);display:flex;flex-direction:column">
+      <a class="mm" href="#about" onClick="{{toggleMenu}}" style="padding:16px 18px;border-radius:16px;font-size:18px;font-weight:600">About</a>
+      <a class="mm" href="#works" onClick="{{toggleMenu}}" style="padding:16px 18px;border-radius:16px;font-size:18px;font-weight:600">Works</a>
+      <a class="mm" href="#experience" onClick="{{toggleMenu}}" style="padding:16px 18px;border-radius:16px;font-size:18px;font-weight:600">Experience</a>
+      <a class="mm" href="#stack" onClick="{{toggleMenu}}" style="padding:16px 18px;border-radius:16px;font-size:18px;font-weight:600">Tech Stack</a>
+      <a class="mm" href="#contact" onClick="{{toggleMenu}}" style="padding:16px 18px;border-radius:16px;font-size:18px;font-weight:600;color:#D29A62">Contact</a>
+    </nav>
+  </sc-if>
+
+  <div class="copy" style="position:relative;z-index:3;padding:220px 80px 0 80px;max-width:900px">
+    <h1 class="a-2" style="margin:0;font-weight:700;font-size:clamp(38px,4.4vw,64px);line-height:1.12;letter-spacing:-1.5px"><span class="a-1" style="display: block; color: rgb(255, 255, 255)">Hello, I’m a</span>
+      <span class="roles" aria-hidden="true" style="display: block; height: 1.32em; margin-top: -0.08em; overflow: hidden; color: rgb(210, 154, 98)"><span class="roles-track" style="display: block"><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">Software Engineer</span><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">AI Engineer</span><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">Full-stack Developer</span><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">Backend Developer</span><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">Mobile Developer</span><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">Agentic Systems Developer</span><span style="display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap">Software Engineer</span></span></span>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap">Software Engineer: AI engineer, full-stack developer, backend developer, mobile developer, agentic systems developer</span>
+    </h1>
+  </div>
+
+  
+
+  <h2 class="a-name" style="position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 80px 84px 80px; font-weight: 800; font-size: 7vw; line-height: 1.02; white-space: nowrap; color: #FFFFFF; letter-spacing: -.04em">Vihanga <br>Munasinghe</h2>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { menu: false }; }
+  renderVals() {
+    return {
+      menuOpen: this.state.menu,
+      menuExpanded: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+    };
+  }
+}
+</script>
+</body>
+</html>

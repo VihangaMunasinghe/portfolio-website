@@ -1,0 +1,362 @@
+---
+/**
+ * Fixed "smart" header (scripts/nav.ts):
+ * - at the top it looks exactly like the design (transparent, over the hero);
+ * - once scrolled it becomes a glass pill bar, hides while scrolling down, returns on scroll up;
+ * - the link for the section in view gets aria-current; over cream sections
+ *   ([data-nav-theme="light"]) the bar switches to a light theme.
+ * Only .nav__bar is transformed, so the fixed mobile menu (a sibling) keeps the viewport as
+ * its containing block. ≤860px: hamburger + full-screen overlay (scripts/menu.ts).
+ */
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { navigation } from '../../data/navigation';
+import { sections } from '../../data/sections';
+
+interface Props {
+  isHome?: boolean;
+}
+const { isHome = false } = Astro.props;
+
+// In-page anchors on the home page, absolute "/#about" links everywhere else.
+const href = (h: string) => (isHome || !h.startsWith('#') ? h : `/${h}`);
+const links = navigation.map((n) => ({ ...n, href: href(n.href), target: n.href.replace(/^#/, '') }));
+const last = links.length - 1;
+---
+
+<header class="nav" id="top">
+  <div class="nav__bar">
+    <Logo href={isHome ? '#top' : '/'} />
+
+    <nav class="nav__links" aria-label={sections.common.primaryNav}>
+      {links.map((n) => <a class="nav__link" href={n.href} data-nav-target={n.target}>{n.label}</a>)}
+    </nav>
+
+    <Button href={href('#contact')} class="nav__cta">{sections.common.letsTalk}</Button>
+
+    <button
+      class="nav__menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label={sections.common.menu}
+      data-label-open={sections.common.menu}
+      data-label-close={sections.common.closeMenu}
+    >
+      <Icon name="menu" size={20} class="nav__ic-open" />
+      <Icon name="close" size={20} class="nav__ic-close" />
+    </button>
+  </div>
+
+  <div class="m-menu" id="mobile-menu" hidden data-lenis-prevent>
+    <div class="m-menu__backdrop" data-menu-close></div>
+    <nav class="m-menu__panel" aria-label={sections.common.mobileNav}>
+      {
+        links.map((n, i) => (
+          <a
+            class:list={['m-menu__link', { 'is-accent': i === last }]}
+            href={n.href}
+            data-menu-close
+            data-nav-target={n.target}
+            style={`--i:${i}`}
+          >
+            {n.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initMenu } from '../../scripts/menu';
+  import { initNav } from '../../scripts/nav';
+  initMenu();
+  initNav();
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 32px var(--pad-x) 0;
+    pointer-events: none;
+    transition: padding 0.5s var(--ease-out);
+  }
+
+  .nav.is-scrolled {
+    padding-top: 14px;
+  }
+
+  .nav__bar {
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    color: var(--white);
+    transition:
+      transform 0.55s var(--ease-out),
+      padding 0.5s var(--ease-out),
+      background 0.4s,
+      border-color 0.4s,
+      color 0.4s,
+      box-shadow 0.4s;
+  }
+
+  /* Scrolled: glass pill bar */
+  .is-scrolled .nav__bar {
+    padding: 8px 8px 8px 16px;
+    background: rgba(20, 17, 16, 0.72);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .is-hidden .nav__bar {
+    transform: translateY(calc(-100% - 24px));
+  }
+
+  /* Light theme over cream sections */
+  .is-light.is-scrolled .nav__bar {
+    background: rgba(241, 232, 220, 0.8);
+    border-color: rgba(27, 23, 21, 0.1);
+    color: var(--ink);
+    box-shadow: 0 18px 40px -26px rgba(60, 35, 15, 0.45);
+  }
+
+  .is-light.is-scrolled .nav__bar :global(.logo__wm) {
+    color: var(--ink);
+  }
+
+  .is-light.is-scrolled .nav__bar :global(.logo__dot) {
+    background: var(--ink);
+  }
+
+  .is-light.is-scrolled .nav__bar :global(.pill--primary) {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 34px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .nav__link {
+    position: relative;
+    border-radius: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: scale(0);
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current='true'] {
+    color: var(--bronze);
+  }
+
+  .nav__link[aria-current='true']::after {
+    transform: scale(1);
+  }
+
+  .is-light.is-scrolled .nav__link:hover,
+  .is-light.is-scrolled .nav__link[aria-current='true'] {
+    color: var(--accent-on-cream);
+  }
+
+  .nav__menu-btn {
+    display: none;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 17, 16, 0.6);
+    color: var(--white);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .is-light.is-scrolled .nav__menu-btn {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .nav__menu-btn :global(.nav__ic-close),
+  .nav__menu-btn[aria-expanded='true'] :global(.nav__ic-open) {
+    display: none;
+  }
+
+  .nav__menu-btn[aria-expanded='true'] :global(.nav__ic-close) {
+    display: block;
+  }
+
+  /* Full-screen overlay holding the design's floating panel */
+  .m-menu {
+    pointer-events: auto;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .m-menu__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 6, 5, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: menu-fade 0.3s ease both;
+  }
+
+  .m-menu__panel {
+    position: absolute;
+    top: 92px;
+    left: 16px;
+    right: 16px;
+    padding: 10px;
+    border-radius: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    animation: menu-in 0.35s var(--ease-out) both;
+  }
+
+  .m-menu__link {
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.2s;
+    animation: menu-item 0.5s var(--ease-out) calc(0.08s + var(--i) * 50ms) both;
+  }
+
+  .m-menu__link:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .m-menu__link.is-accent,
+  .m-menu__link[aria-current='true'] {
+    color: var(--bronze);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Entrance: the bar's own transform is free again once this finishes */
+    .nav__bar {
+      animation: nav-in 0.8s var(--ease-out) 0.15s backwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .nav__bar,
+    .m-menu__backdrop,
+    .m-menu__panel,
+    .m-menu__link {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .nav {
+      padding: 20px 20px 0;
+    }
+
+    .nav.is-scrolled {
+      padding-top: 12px;
+    }
+
+    .is-scrolled .nav__bar {
+      padding: 6px 6px 6px 14px;
+    }
+
+    .nav__links,
+    .nav :global(.nav__cta) {
+      display: none;
+    }
+
+    .nav__menu-btn {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 861px) {
+    .m-menu {
+      display: none !important;
+    }
+  }
+</style>

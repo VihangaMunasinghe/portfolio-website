@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vihanga Munasinghe – Recognition</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1E8DC}
+a{color:inherit;text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.pub{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
+.pub:hover{transform:translateY(-6px);border-color:rgba(210,154,98,.55) !important;background:#25201D !important}
+.pub .arrow{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.pub:hover .arrow-x{transform:rotate(-45deg);background:#D29A62 !important;color:#141110 !important}
+.award{transition:padding-left .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.award:hover{padding-left:16px !important;background:rgba(27,23,21,.04)}
+.award .ic{transition:background .3s,color .3s}
+.award:hover .ic{background:#A8662A !important;color:#FFFFFF !important}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+}
+@media (max-width:760px){
+#recognition{padding:88px 0 !important}
+.rc-wrap{padding:0 20px !important}
+.pub{padding:22px !important}
+.pub h3{font-size:18px !important}
+.award{gap:14px !important}
+.award .ic{width:40px !important;height:40px !important;flex-basis:40px !important}
+}
+@keyframes pubIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.pub.reveal{animation:pubIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 65%}
+}
+}
+
+/* shared section system */
+.s-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(210,154,98,.13) 0%,rgba(210,154,98,0) 62%);pointer-events:none}
+@keyframes sGlow{from{transform:translateY(-120px) scale(.9)}to{transform:translateY(160px) scale(1.1)}}
+@keyframes sHead{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.s-glow{animation:sGlow linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.s-head{animation:sHead linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+}
+</style>
+</helmet>
+<section id="recognition" style="position:relative;overflow:hidden;background:#F1E8DC;color:#1B1715;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:140px 0;box-sizing:border-box">
+
+
+  <div class="s-glow" aria-hidden="true" style="left:-12%;top:20%;background:radial-gradient(circle,rgba(210,154,98,.28) 0%,rgba(210,154,98,0) 62%)"></div>
+  <div class="rc-wrap" style="position:relative;max-width:1280px;margin:0 auto;padding:0 80px;display:flex;flex-direction:column;gap:56px">
+
+    <div class="reveal" style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-size:20px;font-weight:600;color:#A8662A">Recognition</div>
+      <h2 class="s-head" style="color:#1B1715;margin:0;font-weight:700;font-size:clamp(38px,4.2vw,60px);line-height:1.1;letter-spacing:-1.2px">Publications &amp; Awards</h2>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+
+      <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="font-size:14px;font-weight:600;color:#7A6A5C">Publications</div>
+
+        <div class="pub reveal" data-card style="display:flex;flex-direction:column;gap:16px;padding:30px;border-radius:24px;background:#1D1917;color:#FFFFFF;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -32px rgba(60,35,15,.55)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-size:12px;font-weight:600;color:#141110;background:#D29A62;border-radius:999px;padding:6px 12px">IEEE ICATC 2026</span>
+            <span class="arrow" aria-hidden="true" style="display:none !important;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          </div>
+          <h3 style="margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.3px">A Multi-Agent AI Framework with Multimodal RAG for Enhanced Crop Disease Diagnostics</h3>
+          <div style="font-size:14px;color:#B3A598">Conference paper · 2026 · Pages 1–6</div>
+        </div>
+
+        <div class="pub reveal" data-card style="display:flex;flex-direction:column;gap:16px;padding:30px;border-radius:24px;background:#1D1917;color:#FFFFFF;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -32px rgba(60,35,15,.55)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-size:12px;font-weight:600;color:#E9DED2;background:rgba(255,255,255,.08);border-radius:999px;padding:6px 12px">Wiley-Scrivener · In press</span>
+            <span class="arrow" aria-hidden="true" style="display:none !important;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          </div>
+          <h3 style="margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.3px">Next-Generation Smart Agriculture: Harnessing Agentic AI for Adaptive Ecosystems</h3>
+          <div style="font-size:14px;color:#B3A598">Book chapter · In press · 2026<br><span style="color:#8C7F75">Integrated Machine Learning with Mathematical and Statistical Models</span></div>
+        </div>
+      </div>
+
+      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="font-size:14px;font-weight:600;color:#7A6A5C">Awards &amp; Achievements</div>
+        <ul style="list-style:none;margin:0;padding:0;border-top:1px solid rgba(27,23,21,.14)">
+          <li class="award reveal" style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid rgba(27,23,21,.14)">
+            <span class="ic" aria-hidden="true" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(168,102,42,.12);color:#A8662A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"></circle><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"></path><path d="m12 12.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"></path></svg></span>
+            <div style="flex:1 1 auto;min-width:0"><div style="font-size:17px;font-weight:700;color:#1B1715">Best Undergraduate AI Project – Merit Award</div><div style="font-size:14px;color:#4B4139;margin-top:2px">Sri Lanka Association for Artificial Intelligence (SLAAI)</div></div>
+            <div style="font-size:14px;font-weight:600;color:#7A6A5C">2026</div>
+          </li>
+          <li class="award reveal" style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid rgba(27,23,21,.14)">
+            <span class="ic" aria-hidden="true" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(168,102,42,.12);color:#A8662A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"></path></svg></span>
+            <div style="flex:1 1 auto;min-width:0"><div style="font-size:17px;font-weight:700;color:#1B1715">Finalist</div><div style="font-size:14px;color:#4B4139;margin-top:2px">ICBI SDG Youth Challenge</div></div>
+            <div style="font-size:14px;font-weight:600;color:#7A6A5C">2026</div>
+          </li>
+          <li class="award reveal" style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid rgba(27,23,21,.14)">
+            <span class="ic" aria-hidden="true" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(168,102,42,.12);color:#A8662A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"></path><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"></path></svg></span>
+            <div style="flex:1 1 auto;min-width:0"><div style="font-size:17px;font-weight:700;color:#1B1715">Best Use of Tech, Best Use of Science &amp; Best Mission Concept</div><div style="font-size:14px;color:#4B4139;margin-top:2px">NASA Space Apps Challenge</div></div>
+            <div style="font-size:14px;font-weight:600;color:#7A6A5C">2025</div>
+          </li>
+          <li class="award reveal" style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid rgba(27,23,21,.14)">
+            <span class="ic" aria-hidden="true" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(168,102,42,.12);color:#A8662A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg></span>
+            <div style="flex:1 1 auto;min-width:0"><div style="font-size:17px;font-weight:700;color:#1B1715">1st Runner-up</div><div style="font-size:14px;color:#4B4139;margin-top:2px">Tech Triathlon by Rootcode · 100+ teams</div></div>
+            <div style="font-size:14px;font-weight:600;color:#7A6A5C">2024</div>
+          </li>
+          <li class="award reveal" style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid rgba(27,23,21,.14)">
+            <span class="ic" aria-hidden="true" style="width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(168,102,42,.12);color:#A8662A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg></span>
+            <div style="flex:1 1 auto;min-width:0"><div style="font-size:17px;font-weight:700;color:#1B1715">Semi-finalist</div><div style="font-size:14px;color:#4B4139;margin-top:2px">IDEALIZE by AIESEC in Moratuwa · 250+ teams</div></div>
+            <div style="font-size:14px;font-weight:600;color:#7A6A5C">2024</div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

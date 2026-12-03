@@ -1,0 +1,204 @@
+---
+/**
+ * Works (Works.dc.html): header row with filter pills, card grid, "Show N more", "More on GitHub".
+ * The server renders the initial "All" state; scripts/projects.ts takes over filtering,
+ * show-more (6 desktop / 3 mobile) and the modal. Without JS every card is a plain link.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import ProjectModal from '../ui/ProjectModal.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { projects, projectFilters, VISIBLE_PROJECTS } from '../../data/projects';
+import { profile } from '../../data/profile';
+import { sections } from '../../data/sections';
+
+const t = sections.works;
+const hiddenD = Math.max(0, projects.length - VISIBLE_PROJECTS.desktop);
+const hiddenM = Math.max(0, projects.length - VISIBLE_PROJECTS.mobile);
+---
+
+<section
+  id="works"
+  class="section section--warm works"
+  aria-labelledby="works-title"
+  data-visible-desktop={VISIBLE_PROJECTS.desktop}
+  data-visible-mobile={VISIBLE_PROJECTS.mobile}
+>
+  <div class="s-glow" aria-hidden="true" style="right:-10%;top:4%"></div>
+
+  <div class="section__inner works__inner">
+    <div class="works__head reveal">
+      <SectionHeading label={t.label} title={t.heading} id="works-title" />
+      <div class="works__filters" role="group" aria-label={t.filterGroupLabel}>
+        {
+          projectFilters.map((f) => (
+            <button class="filter" type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="works__grid" role="list" id="works-grid">
+      {
+        projects.map((p, i) => (
+          <ProjectCard
+            project={p}
+            index={i}
+            extra={i >= VISIBLE_PROJECTS.desktop}
+            extraMobile={i >= VISIBLE_PROJECTS.mobile}
+          />
+        ))
+      }
+    </ul>
+    <p class="sr-only" aria-live="polite" data-works-status></p>
+
+    <div class="works__more">
+      <button
+        class:list={['ghost-btn', 'more-btn', { 'show-d': hiddenD > 0, 'show-m': hiddenM > 0 }]}
+        type="button"
+        aria-expanded="false"
+        aria-controls="works-grid"
+      >
+        <span class="lbl-d">{t.showMore(hiddenD)}</span>
+        <span class="lbl-m">{t.showMore(hiddenM)}</span>
+        <Icon name="chevron-down" size={16} class="more-chev" />
+      </button>
+    </div>
+
+    <div class="works__cta reveal">
+      <Button href={profile.links.github} size="lg" external>{t.github}</Button>
+    </div>
+  </div>
+</section>
+
+<ProjectModal />
+
+<script>
+  import { initProjects } from '../../scripts/projects';
+  initProjects();
+</script>
+
+<style>
+  .works__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .works__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .works__head :global(.s-heading) {
+    flex: 1 1 420px;
+  }
+
+  .works__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition:
+      background 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .filter:hover {
+    border-color: var(--bronze);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--white);
+    color: var(--bg-hero);
+    border-color: var(--white);
+  }
+
+  .works__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  /* Filter + show-more state. Only applied with JS (html.js), so no-JS shows everything. */
+  :global(.js) .works__grid :global(.card-item.is-filtered),
+  :global(.js) .works__grid :global(.card-item.is-extra) {
+    display: none;
+  }
+
+  .works__more {
+    display: flex;
+    justify-content: center;
+  }
+
+  .more-btn {
+    display: none;
+    height: 48px;
+    padding: 0 22px;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  :global(.js) .more-btn.show-d {
+    display: inline-flex;
+  }
+
+  .lbl-m {
+    display: none;
+  }
+
+  .more-btn :global(.more-chev) {
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .more-btn[aria-expanded='true'] :global(.more-chev) {
+    transform: rotate(180deg);
+  }
+
+  .works__cta {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 760px) {
+    :global(.js) .works__grid :global(.card-item.is-extra-m) {
+      display: none;
+    }
+
+    :global(.js) .more-btn.show-d {
+      display: none;
+    }
+
+    :global(.js) .more-btn.show-m {
+      display: inline-flex;
+    }
+
+    .lbl-d {
+      display: none;
+    }
+
+    .lbl-m {
+      display: inline;
+    }
+  }
+</style>

@@ -1,0 +1,329 @@
+---
+/**
+ * Recognition (cream section, Recognition.dc.html): publications as dark cards on the left
+ * (the whole card becomes a link with an arrow only when `url` is set), awards list right.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { publications } from '../../data/publications';
+import { achievements } from '../../data/achievements';
+import { sections } from '../../data/sections';
+import type { Achievement } from '../../types';
+
+const t = sections.recognition;
+
+// Award icons, from the design.
+const AWARD_ICONS: Record<Achievement['icon'], string> = {
+  medal:
+    '<circle cx="12" cy="15" r="6"></circle><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"></path><path d="m12 12.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"></path>',
+  globe: '<circle cx="12" cy="12" r="9"></circle><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"></path>',
+  rocket:
+    '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"></path><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"></path>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path>',
+  bulb: '<path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path>',
+};
+---
+
+<section id="recognition" class="section section--cream recognition" aria-labelledby="recognition-title" data-nav-theme="light">
+  <div class="s-glow" aria-hidden="true" style="left:-12%;top:20%"></div>
+
+  <div class="section__inner rc__inner">
+    <div class="reveal">
+      <SectionHeading label={t.label} title={t.heading} id="recognition-title" />
+    </div>
+
+    <div class="rc__cols">
+      <div class="rc__col rc__col--pubs">
+        <h3 class="rc__sub">{t.publications}</h3>
+        <ul class="rc__pubs" role="list">
+          {
+            publications.map((p) => {
+              const Tag = p.url ? 'a' : 'div';
+              return (
+                <li class="reveal reveal--card">
+                  <Tag
+                    class:list={['pub', { 'pub--link': !!p.url }]}
+                    href={p.url ?? undefined}
+                    target={p.url ? '_blank' : undefined}
+                    rel={p.url ? 'noopener noreferrer' : undefined}
+                  >
+                    <div class="pub__top">
+                      <span class:list={['pub__venue', { 'is-highlight': p.highlight }]}>{p.venue}</span>
+                      {p.url && (
+                        <span class="pub__arrow" aria-hidden="true">
+                          <Icon name="arrow-right" size={16} />
+                        </span>
+                      )}
+                    </div>
+                    <h4 class="pub__title">{p.title}</h4>
+                    <p class="pub__meta">
+                      {p.type} · {p.meta}
+                      {p.book && (
+                        <>
+                          <br />
+                          <span class="pub__book">{p.book}</span>
+                        </>
+                      )}
+                    </p>
+                  </Tag>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <div class="rc__col rc__col--awards">
+        <h3 class="rc__sub">{t.awards}</h3>
+        <ul class="awards" role="list">
+          {
+            achievements.map((a) => (
+              <li class="award reveal">
+                <span class="award__ic" aria-hidden="true">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={AWARD_ICONS[a.icon]}
+                  />
+                </span>
+                <div class="award__text">
+                  <p class="award__title">{a.title}</p>
+                  <p class="award__org">{a.org}</p>
+                </div>
+                <p class="award__year">{a.year}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .rc__cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .rc__col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .rc__col--pubs {
+    flex: 1 1 520px;
+  }
+
+  .rc__col--awards {
+    flex: 1 1 440px;
+  }
+
+  .rc__sub {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .rc__pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pub {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 30px;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    color: var(--white);
+    border: 1px solid var(--line-soft);
+    box-shadow: 0 30px 60px -32px rgba(60, 35, 15, 0.55);
+    transition:
+      transform 0.45s var(--ease-out),
+      border-color 0.3s,
+      background 0.3s;
+  }
+
+  .pub:hover {
+    transform: translateY(-6px);
+    border-color: rgba(210, 154, 98, 0.55);
+    background: var(--card-hover);
+  }
+
+  .pub__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pub__venue {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cream);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-pill);
+    padding: 6px 12px;
+    line-height: 1.4;
+  }
+
+  .pub__venue.is-highlight {
+    color: var(--bg-hero);
+    background: var(--bronze);
+  }
+
+  .pub__arrow {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition:
+      transform 0.35s var(--ease-out),
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .pub--link:hover .pub__arrow {
+    transform: rotate(-45deg);
+    background: var(--bronze);
+    color: var(--bg-hero);
+  }
+
+  .pub__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+  }
+
+  .pub__meta {
+    font-size: 14px;
+    color: var(--taupe);
+  }
+
+  .pub__book {
+    color: var(--muted);
+  }
+
+  .awards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(27, 23, 21, 0.14);
+  }
+
+  .award {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(27, 23, 21, 0.14);
+    transition:
+      padding-left 0.35s var(--ease-out),
+      background 0.3s;
+  }
+
+  .award:hover {
+    padding-left: 16px;
+    background: rgba(27, 23, 21, 0.04);
+  }
+
+  .award__ic {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 50%;
+    background: rgba(168, 102, 42, 0.12);
+    color: var(--accent-on-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .award:hover .award__ic {
+    background: var(--accent-on-cream);
+    color: var(--white);
+  }
+
+  .award__text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .award__title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .award__org {
+    font-size: 14px;
+    color: var(--ink-body);
+    margin-top: 2px;
+  }
+
+  .award__year {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pub,
+    .award {
+      transition: none;
+    }
+    .pub:hover {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .pub {
+      padding: 22px;
+    }
+    .pub__title {
+      font-size: 18px;
+    }
+    .award {
+      gap: 14px;
+    }
+    .award__ic {
+      width: 40px;
+      height: 40px;
+      flex-basis: 40px;
+    }
+  }
+</style>

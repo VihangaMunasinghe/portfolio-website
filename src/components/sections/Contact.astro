@@ -1,0 +1,440 @@
+---
+/**
+ * Contact (Contact.dc.html): "Let's connect." + Copy email / Download CV, rotating
+ * "OPEN TO OPPORTUNITIES" badge (SVG textPath), and three large link rows with a bronze
+ * fill-up hover. Values only break at "/" or "@" (<wbr>) on narrow screens.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { profile } from '../../data/profile';
+import { sections } from '../../data/sections';
+
+const t = sections.contact;
+
+const display = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+// Split into chunks so a <wbr> can sit after each "/" and before the "@".
+const chunks = (value: string) => value.split(/(?<=\/)|(?=@)/);
+
+const rows: { label: string; icon: IconName; href: string; value: string; external: boolean }[] = [
+  { label: t.rows.email, icon: 'mail', href: `mailto:${profile.email}`, value: profile.email, external: false },
+  { label: t.rows.linkedin, icon: 'linkedin', href: profile.links.linkedin, value: display(profile.links.linkedin), external: true },
+  { label: t.rows.github, icon: 'github', href: profile.links.github, value: display(profile.links.github), external: true },
+];
+
+const badgeText = `${profile.availability.toUpperCase()} • `.repeat(2);
+// Circumference of the r=78 text circle. textLength stretches the letter spacing so the
+// text wraps the whole ring and its end meets its start (no gap at the seam).
+const BADGE_RADIUS = 78;
+const badgeCircumference = (2 * Math.PI * BADGE_RADIUS).toFixed(2);
+---
+
+<section id="contact" class="section section--warm contact" aria-labelledby="contact-title">
+  <div class="s-glow" aria-hidden="true" style="left:50%;margin-left:-450px;top:-10%"></div>
+
+  <div class="section__inner ct__inner">
+    <div class="ct__top reveal">
+      <div class="ct__lead">
+        <SectionHeading label={t.label} title={t.heading} id="contact-title" class="ct__heading">
+          <span slot="after-title" class="ct__dot">.</span>
+        </SectionHeading>
+        <div class="ct__actions">
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy={profile.email}
+            data-label={t.copyEmail}
+            data-label-done={t.copied}
+          >
+            <Icon name="copy" size={16} />
+            <span class="copy-btn__label">{t.copyEmail}</span>
+          </button>
+          <Button href={profile.cv} variant="accent" icon={null} class="ct__cv" download>
+            {sections.common.downloadCv}
+          </Button>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+      </div>
+
+      <a class="badge" href={`mailto:${profile.email}`} aria-label={t.badgeLabel}>
+        <svg class="badge__spin" aria-hidden="true" viewBox="0 0 200 200" width="200" height="200">
+          <defs>
+            <path id="badge-circle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"></path>
+          </defs>
+          <text font-size="12.5" font-weight="700" fill="#E9DED2">
+            <textPath href="#badge-circle" textLength={badgeCircumference} lengthAdjust="spacing">{badgeText}</textPath>
+          </text>
+        </svg>
+        <span class="badge__core" aria-hidden="true">
+          <Icon name="arrow-right" size={30} strokeWidth={2} />
+        </span>
+      </a>
+    </div>
+
+    <ul class="links reveal" role="list">
+      {
+        rows.map((r, i) => (
+          <li>
+            <a
+              class="lr"
+              href={r.href}
+              target={r.external ? '_blank' : undefined}
+              rel={r.external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="lr-n" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="lr-l">
+                <span class="lr-i" aria-hidden="true">
+                  <Icon name={r.icon} size={20} strokeWidth={1.8} />
+                </span>
+                <span class="lr-l__text">{r.label}</span>
+              </span>
+              <span class="lr-v">
+                {chunks(r.value).map((c, j) => (
+                  <>
+                    {j > 0 && <wbr />}
+                    {c}
+                  </>
+                ))}
+              </span>
+              <span class="lr-a" aria-hidden="true">
+                <Icon name="arrow-up-right" size={18} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initClipboard } from '../../scripts/clipboard';
+  initClipboard();
+</script>
+
+<style>
+  .contact {
+    padding: 0 var(--pad-x);
+  }
+
+  .ct__inner {
+    padding: 130px 0 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .ct__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .ct__lead {
+    flex: 1 1 640px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* The heading uses the shared section h2 size (global .s-title). */
+  .ct__lead :global(.ct__heading) {
+    gap: 20px;
+  }
+
+  .ct__dot {
+    color: var(--bronze);
+  }
+
+  .ct__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .copy-btn {
+    height: 56px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition:
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .copy-btn:hover,
+  .copy-btn.is-copied {
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+
+  .ct__actions :global(.ct__cv) {
+    height: 56px;
+  }
+
+  /* Rotating badge */
+  .badge {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    flex: 0 0 200px;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .badge__spin {
+    position: absolute;
+    inset: 0;
+    transform-origin: center;
+  }
+
+  .badge__spin text {
+    font-family: var(--font-sans);
+  }
+
+  .badge__core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 92px;
+    height: 92px;
+    margin: -46px 0 0 -46px;
+    border-radius: 50%;
+    background: var(--bronze);
+    color: var(--bg-hero);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 0.4s var(--ease-out),
+      background 0.3s;
+  }
+
+  .badge:hover .badge__core {
+    transform: rotate(-45deg) scale(1.08);
+    background: var(--white);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .badge__spin {
+      animation: spin 18s linear infinite;
+    }
+    .badge:hover .badge__spin {
+      animation-duration: 6s;
+    }
+  }
+
+  /* Link rows */
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .links > li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .lr {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 220px minmax(0, 1fr) 52px;
+    align-items: center;
+    gap: 16px;
+    padding: 26px 20px;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .lr::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bronze);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .lr:hover::before,
+  .lr:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  .lr > span {
+    position: relative;
+    transition:
+      color 0.35s,
+      transform 0.5s var(--ease-out),
+      border-color 0.35s,
+      background 0.35s;
+  }
+
+  .lr-n {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bronze);
+  }
+
+  .lr-l {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .lr-i {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 12px;
+    background: rgba(210, 154, 98, 0.14);
+    color: var(--bronze);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background 0.35s,
+      color 0.35s,
+      transform 0.5s var(--ease-out);
+  }
+
+  .lr-v {
+    font-size: clamp(17px, 1.6vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+
+  .lr-a {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+  }
+
+  .lr:hover .lr-n,
+  .lr:hover .lr-l,
+  .lr:hover .lr-v,
+  .lr:focus-visible .lr-n,
+  .lr:focus-visible .lr-l,
+  .lr:focus-visible .lr-v {
+    color: var(--bg-hero);
+  }
+
+  .lr:hover .lr-v {
+    transform: translateX(12px);
+  }
+
+  .lr:hover .lr-i,
+  .lr:focus-visible .lr-i {
+    background: var(--bg-hero);
+    color: var(--bronze);
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .lr:hover .lr-a,
+  .lr:focus-visible .lr-a {
+    background: var(--bg-hero);
+    color: var(--bronze);
+    border-color: var(--bg-hero);
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lr::before,
+    .lr > span,
+    .lr-i,
+    .badge__core {
+      transition: none;
+    }
+    .lr:hover .lr-v {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ct__inner {
+      padding: 88px 0 64px;
+      gap: 40px;
+    }
+
+    .badge {
+      width: 140px;
+      height: 140px;
+      flex-basis: 140px;
+    }
+
+    .badge__spin {
+      width: 140px;
+      height: 140px;
+    }
+
+    .badge__core {
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+    }
+
+    .lr {
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
+      gap: 14px;
+      padding: 20px 4px;
+    }
+
+    .lr-n {
+      display: none;
+    }
+
+    /* Keep only the icon; the visible label text is redundant next to the value. */
+    .lr-l__text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .lr-v {
+      font-size: 14px;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .lr-a {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

@@ -1,0 +1,385 @@
+---
+/**
+ * Hero (Main.dc.html). Photo on the right, blended in with three gradients (.shade);
+ * "Hello, I'm a" + a CSS-only vertical role ticker; the name sits bottom-left.
+ * Exit: as About slides over it (--cover from scripts/slides.ts) the photo zooms in and the
+ * copy lifts away; the section veil from global.css darkens it.
+ */
+import { Image } from 'astro:assets';
+import photo from '../../assets/profile.jpg';
+import SplitText from '../ui/SplitText.astro';
+import { profile } from '../../data/profile';
+
+// Ticker: every role plus a copy of the first, so the loop's last frame matches the first.
+const ticker = [...profile.roles, profile.roles[0] ?? ''];
+const steps = ticker.length; // 7 for 6 roles
+const srRoles = profile.roles.join(', ');
+// Approximate width of the longest role in em (Plus Jakarta Sans 700 ≈ 0.53em per char).
+// The ticker line shrinks below its normal size only when that role wouldn't fit.
+const rolesEm = (Math.max(...profile.roles.map((r) => r.length)) * 0.53).toFixed(2);
+
+// Keyframes for N stops: each role holds, then slides (same timing as the design's 15.6s / 7).
+const hold = 100 / (steps - 1);
+const frames = ticker
+  .map((_, i) => {
+    const y = -((100 / steps) * i).toFixed(4);
+    if (i === steps - 1) return `100%{transform:translateY(${y}%)}`;
+    const start = (hold * i).toFixed(2);
+    const end = (hold * i + hold * 0.769).toFixed(2);
+    return `${start}%,${end}%{transform:translateY(${y}%)}`;
+  })
+  .join('');
+const tickerCss = `@keyframes roles{${frames}}`;
+
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__photo">
+    <Image
+      src={photo}
+      alt={profile.photoAlt}
+      class="hero__img"
+      widths={[480, 800, 1200, 1600]}
+      sizes="(max-width: 860px) 100vw, 58vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero__shade" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__copy">
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__hello"><SplitText text={profile.greeting} /></span>
+      <span class="roles" aria-hidden="true" style={`--roles-em:${rolesEm}`}>
+        <span class="roles__rise">
+          <span class="roles__track">
+            {ticker.map((r) => <span class="roles__item">{r}</span>)}
+          </span>
+        </span>
+      </span>
+      <span class="sr-only">{srRoles}</span>
+    </h1>
+  </div>
+
+  <p class="hero__name">
+    <span class="sr-only">{profile.name}</span>
+    <span class="name-mq" aria-hidden="true">
+      <span class="name-mq__track">
+        {
+          [0, 1, 2].map(() => (
+            <span class="name-mq__set">
+              {[0, 1].map(() => (
+                <span class="name-mq__item">
+                  <SplitText text={profile.name} mode="chars" />
+                  <span class="name-mq__sep" />
+                </span>
+              ))}
+            </span>
+          ))
+        }
+      </span>
+    </span>
+  </p>
+</section>
+
+<Fragment set:html={`<style>${tickerCss}</style>`} />
+
+<style>
+  /*
+   * Layout: one flex column anchored to the bottom. Greeting, a screen-proportional gap,
+   * then the full-bleed name band; --hero-top only guarantees clearance under the nav.
+   */
+  .hero {
+    --hero-top: clamp(132px, 24svh, 260px); /* minimum clearance under the nav */
+    --hero-bottom: clamp(40px, 8.5svh, 96px);
+    --hero-gap: clamp(40px, 15svh, 180px); /* greeting → name */
+
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Greeting + name read as one group anchored to the bottom-left. */
+    justify-content: flex-end;
+    min-height: max(100vh, 600px);
+    min-height: max(100svh, 600px);
+    /* No side padding: the copy uses the site container, the name band runs edge to edge. */
+    padding: var(--hero-top) 0 var(--hero-bottom);
+    background: var(--bg-hero);
+    color: var(--white);
+  }
+
+  /* Photo: flush with the right edge of the screen, capped at 880px wide so it never gets
+     bigger (and more cropped) on huge screens. */
+  .hero__photo {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: min(58%, 880px);
+    transform-origin: 50% 30%;
+    /* The intro scales the image up; clip it to this box so the overhang can't show as a
+       bright, unshaded strip beside the photo mid-wipe. */
+    overflow: hidden;
+  }
+
+  .hero__photo :global(.hero__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #141110 0%, rgba(20, 17, 16, 0.92) 16%, rgba(20, 17, 16, 0.15) 52%, rgba(20, 17, 16, 0) 70%),
+      linear-gradient(0deg, #141110 0%, rgba(20, 17, 16, 0.8) 20%, rgba(20, 17, 16, 0) 45%),
+      linear-gradient(180deg, rgba(20, 17, 16, 0.7) 0%, rgba(20, 17, 16, 0) 15%),
+      rgba(20, 17, 16, 0.18);
+  }
+
+  /* Same box as the nav bar (max 1280px, centred, side padding), so the greeting lines up
+     with the logo on every screen width. */
+  .hero__copy {
+    position: relative;
+    z-index: 3;
+    width: min(100% - 2 * var(--pad-x), var(--max-w));
+    margin: 0 auto var(--hero-gap);
+  }
+
+  .hero__title {
+    max-width: 900px;
+    font-weight: 700;
+    font-size: clamp(38px, 4.4vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+  }
+
+  .hero__hello {
+    display: block;
+    color: var(--white);
+  }
+
+  .roles {
+    display: block;
+    /* Never wider than the content box: the longest role must not be clipped. */
+    font-size: min(1em, calc((100vw - 2 * var(--pad-x)) / var(--roles-em, 13)));
+    height: 1.32em;
+    margin-top: -0.08em;
+    overflow: hidden;
+    color: var(--bronze);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+
+  .roles__track {
+    display: block;
+  }
+
+  .roles__item {
+    display: block;
+    height: 1.32em;
+    line-height: 1.32em;
+    white-space: nowrap;
+  }
+
+  /*
+   * Name: a full-bleed band that loops right → left. Each set holds the name twice (wider
+   * than any screen); the track holds two identical sets and slides by exactly one set
+   * (0 → -50%), so the loop is seamless. Height-capped so short screens stay in scale.
+   */
+  .hero__name {
+    position: relative;
+    z-index: 5;
+    font-weight: 800;
+    font-size: clamp(80px, min(11vw, 19svh), 210px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--white);
+  }
+
+  .name-mq {
+    --fade: clamp(24px, 6vw, 140px);
+    /* Where the name starts: the page content's left edge (never inside the fade). */
+    --name-x: max(var(--pad-x), calc((100vw - var(--max-w)) / 2), var(--fade));
+    display: block;
+    overflow: hidden;
+    /* both ends dissolve into the background */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+    /* room for descenders (g) inside the clip */
+    padding: 0.04em 0 0.14em;
+  }
+
+  .name-mq__track,
+  .name-mq__set,
+  .name-mq__item {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    white-space: nowrap;
+  }
+
+  .name-mq__item {
+    padding-right: 0.2em;
+  }
+
+  /* Bronze dot between repeats */
+  .name-mq__sep {
+    width: 0.12em;
+    height: 0.12em;
+    margin-left: 0.2em;
+    border-radius: 50%;
+    background: var(--bronze);
+    flex: 0 0 auto;
+  }
+
+  /*
+   * Three identical sets: the middle set sits at --name-x when the loop starts, the one before
+   * it fills the space on the left, and moving by exactly one set (a third of the track)
+   * lands on an identical picture, so the loop is seamless and the name starts aligned.
+   */
+  @keyframes name-loop {
+    from {
+      transform: translateX(calc(-100% / 3 + var(--name-x)));
+    }
+    to {
+      transform: translateX(calc(-200% / 3 + var(--name-x)));
+    }
+  }
+
+  /* Before the loop starts, the track already sits at its starting position. */
+  .name-mq__track {
+    transform: translateX(calc(-100% / 3 + var(--name-x)));
+  }
+
+  /* Intro (plays once on load, CSS only):
+     photo wipes up → greeting rises word by word → role line → name letter by letter. */
+  .roles__rise {
+    display: block;
+  }
+
+  @keyframes photo-wipe {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: scale(1.18);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(115%) rotate(4deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__photo :global(.hero__img) {
+      animation: photo-wipe 1.6s cubic-bezier(0.77, 0, 0.18, 1) both;
+    }
+
+    .hero__hello :global(.sw__i) {
+      transform-origin: 0 100%;
+      animation: rise 1s var(--ease-out) calc(0.45s + var(--i) * 80ms) both;
+    }
+
+    .roles__rise {
+      animation: rise 1s var(--ease-out) 0.75s both;
+      transform-origin: 0 100%;
+    }
+
+    /* Only the copy that's on screen at the start (middle set, first item) rises in. */
+    .name-mq__set:nth-child(2) .name-mq__item:first-child :global(.sc) {
+      transform-origin: 0 100%;
+      animation: rise 1.1s var(--ease-out) calc(0.8s + var(--i) * 40ms) both;
+    }
+
+    /* Starts drifting once the letters have landed; `backwards` holds the start position. */
+    .name-mq__track {
+      animation: name-loop 48s linear 2.6s infinite backwards;
+    }
+
+    .roles__track {
+      animation: roles 15.6s cubic-bezier(0.7, 0, 0.2, 1) 2s infinite;
+    }
+  }
+
+  /* Exit, driven by --cover (0 → 1 while the next section slides over the hero) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero__photo {
+      transform: scale(calc(1 + var(--cover, 0) * 0.22)) translateY(calc(var(--cover, 0) * 6%));
+    }
+
+    :global(.js) .hero__copy,
+    :global(.js) .hero__name {
+      transform: translateY(calc(var(--cover, 0) * -110px));
+      opacity: calc(1 - var(--cover, 0) * 1.6);
+    }
+  }
+
+  /*
+   * ≤860px: photo on top, copy + name stacked at the bottom over the faded photo.
+   * Bottom-anchored (justify-content: flex-end), with a height-proportional gap.
+   */
+  @media (max-width: 860px) {
+    .hero {
+      --hero-bottom: clamp(24px, 4svh, 44px);
+      --hero-gap: clamp(28px, 19svh, 200px);
+
+      justify-content: flex-end;
+      min-height: max(100vh, 600px);
+      min-height: max(100svh, 600px);
+      padding: 120px 0 var(--hero-bottom);
+    }
+
+    .hero__photo {
+      right: 0;
+      width: 100%;
+    }
+
+    .hero__photo :global(.hero__img) {
+      object-position: 50% 12%;
+    }
+
+    .hero__shade {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 17, 16, 0.75) 0%,
+        rgba(20, 17, 16, 0.05) 22%,
+        rgba(20, 17, 16, 0.15) 42%,
+        rgba(20, 17, 16, 0.88) 66%,
+        #141110 80%
+      );
+    }
+
+    /* The nav switches to 20px side padding at ≤860px; keep the greeting aligned with it. */
+    .hero__copy {
+      width: calc(100% - 40px);
+      margin-bottom: var(--hero-gap);
+    }
+
+    /* Same 20px edge as the greeting (the page's side padding is still 80px until 760px). */
+    .name-mq {
+      --name-x: max(20px, var(--fade));
+    }
+
+    .hero__title {
+      font-size: clamp(26px, 7.6vw, 40px);
+      letter-spacing: -0.8px;
+    }
+
+    /* Copy and name share one block at the bottom: the band follows the copy directly. */
+    .hero__name {
+      margin-top: 0;
+      font-size: min(22vw, 15svh, 112px);
+    }
+  }
+</style>

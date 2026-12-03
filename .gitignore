@@ -1,0 +1,17 @@
+# build output / caches
+node_modules/
+dist/
+.astro/
+
+# local tooling and secrets
+.claude/
+.env
+.env.*
+.DS_Store
+npm-debug.log*
+
+# source copy of the CV; the published one lives in public/docs/
+Vihanga Munasinghe CV.pdf
+
+# unreferenced original phone photo (the site uses src/assets/profile.jpg and profile-enhanced.jpg)
+public/images/profile/profile.jpg

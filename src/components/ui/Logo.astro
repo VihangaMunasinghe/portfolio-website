@@ -1,0 +1,84 @@
+---
+/**
+ * VM tile + "Vihanga" wordmark (Space Grotesk 700). The "i" is a dotless "ı" with a
+ * small white dot, as in docs/design/sections/Logo.dc.html.
+ */
+import { profile } from '../../data/profile';
+import { sections } from '../../data/sections';
+
+interface Props {
+  href?: string;
+}
+const { href = '/#top' } = Astro.props;
+
+// Split the short name around its first "i" so the dot can be drawn separately.
+const name = profile.shortName;
+const iAt = name.indexOf('i');
+const before = iAt >= 0 ? name.slice(0, iAt) : name;
+const after = iAt >= 0 ? name.slice(iAt + 1) : '';
+---
+
+<a class="logo" href={href} aria-label={sections.common.home}>
+  <svg class="logo__ic" aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none">
+    <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#D29A62"></rect>
+    <path
+      d="M9.0 12.0 L14.6 28.0 L20.2 12.0 L25.6 22.5 L31.0 12.0 L31.0 28.0"
+      stroke="#141110"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  <span class="logo__wm" aria-hidden="true">{before}{iAt >= 0 && <span class="logo__i">ı<span class="logo__dot" /></span>}{after}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1;
+    border-radius: 12px;
+  }
+
+  .logo__ic {
+    flex: 0 0 36px;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .logo:hover .logo__ic {
+    transform: rotate(-12deg) scale(1.06);
+  }
+
+  .logo__wm {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-logo);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .logo__i {
+    position: relative;
+    display: inline-block;
+  }
+
+  .logo__dot {
+    position: absolute;
+    left: 50%;
+    top: 0.04em;
+    width: 0.2em;
+    height: 0.2em;
+    margin-left: -0.1em;
+    border-radius: 50%;
+    background: var(--white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo__ic {
+      transition: none;
+    }
+  }
+</style>
