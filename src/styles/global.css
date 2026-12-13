@@ -166,8 +166,8 @@ p {
    svh = the small viewport height, so mobile browser toolbars never cause a jump. */
 .section {
   position: relative;
-  /* clip, not hidden: hidden would make the section a scroll container and break
-     position: sticky (Experience stacking cards) inside it. */
+  /* clip, not hidden: `hidden` would make the section a scroll container, which breaks any
+     position: sticky content inside it. */
   overflow: hidden;
   overflow: clip;
   min-height: 100vh;
@@ -400,7 +400,7 @@ p {
    plain strokes; [data-draw] gets `.is-drawn` on enter, and the strokes trace in.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-draw] [pathLength] {
+  .js [data-draw] .dp {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     /* Short on purpose: the art must read as "there" the moment it's on screen.
@@ -409,7 +409,7 @@ p {
     transition-delay: min(calc(var(--dn, 0) * 14ms), 380ms);
   }
 
-  .js [data-draw].is-drawn [pathLength] {
+  .js [data-draw].is-drawn .dp {
     stroke-dashoffset: 0;
   }
 

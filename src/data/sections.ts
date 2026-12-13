@@ -31,6 +31,13 @@ export const sections = {
     showMore: (n: number) => `Show ${n} more`,
     showLess: 'Show less',
   },
+  leadership: {
+    label: 'Leadership',
+    heading: 'Teams and events I’ve led',
+    viewPhoto: (n: number, total: number, title: string) => `View photo ${n} of ${total}: ${title}`,
+    showMore: (n: number) => `Show ${n} more`,
+    showLess: 'Show less',
+  },
   stack: {
     label: 'Tech Stack',
     heading: 'Tools I build with',
@@ -43,6 +50,7 @@ export const sections = {
     heading: 'Publications & Awards',
     publications: 'Publications',
     awards: 'Awards & Achievements',
+    viewPhoto: (title: string) => `View photo: ${title}`,
   },
   contact: {
     label: 'Contact',
@@ -63,6 +71,10 @@ export const sections = {
     primaryNav: 'Primary',
     mobileNav: 'Mobile',
     footerNav: 'Footer',
+    photoDialog: 'Photo',
+    closePhoto: 'Close photo',
+    prevPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
   },
   projectPage: {
     back: 'All projects',

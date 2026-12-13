@@ -18,6 +18,7 @@ import grotesk700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-
 
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import Lightbox from '../components/ui/Lightbox.astro';
 import { profile } from '../data/profile';
 import { sections } from '../data/sections';
 
@@ -112,6 +113,7 @@ const personLd = {
       <slot />
     </main>
     <Footer isHome={isHome} />
+    <Lightbox />
 
     <script>
       import { initSmoothScroll } from '../scripts/smooth-scroll';

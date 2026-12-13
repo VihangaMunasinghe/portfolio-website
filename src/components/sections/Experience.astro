@@ -1,9 +1,11 @@
 ---
 /**
- * Experience as stacking timeline cards. Each entry is a sticky card (grid
- * `200px | 28px | 1fr`, as in Experience.dc.html). As the next card slides over it, the
- * card underneath scales back and dims, and its timeline segment fills in bronze.
- * scripts/stacking.ts writes --p (0→1 "covered" progress) and each card's sticky top.
+ * Experience (jobs / internships): plain entries on the cream page, date | body, no box.
+ *
+ * The timeline is one continuous rail in the left gutter: a hollow ring per entry, joined by
+ * a line that fills in bronze as you scroll and lights each ring when it's reached.
+ * scripts/timeline.ts sets, per entry, --seg (px to the next ring), --fill (0→1 of that
+ * segment) and .is-reached.
  * Extra bullets sit behind a native <details> "Show N more", so it works without JS.
  */
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -24,21 +26,21 @@ const lastIndex = items.length - 1;
       <SectionHeading label={t.label} title={t.heading} id="experience-title" />
     </div>
 
-    <ol class="ex__list" role="list" data-stack>
+    <ol class="ex__list" role="list" data-timeline>
       {
         items.map((item, i) => {
           const shown = item.bullets.slice(0, EXPERIENCE_VISIBLE_BULLETS);
           const rest = item.bullets.slice(EXPERIENCE_VISIBLE_BULLETS);
           return (
-            <li class="row" style={`--n:${i}`} data-stack-item>
-              <article class:list={['row__card', { 'is-last': i === lastIndex }]}>
+            <li class="row" data-timeline-item>
+              <span class:list={['node', { 'node--now': i === lastIndex }]} aria-hidden="true" />
+              {i < lastIndex && (
+                <span class="seg" aria-hidden="true">
+                  <span class="seg__fill" />
+                </span>
+              )}
+              <article class="row__card">
                 <p class="row__date">{item.dateLabel}</p>
-                <div class="row__dotcol" aria-hidden="true">
-                  <span class:list={['dot', { 'dot--now': i === lastIndex }]} />
-                  <span class="row__line">
-                    <span class="row__line-fill" />
-                  </span>
-                </div>
                 <div class="row__body">
                   <div class="row__head">
                     <h3 class="row__title">{item.title}</h3>
@@ -85,8 +87,8 @@ const lastIndex = items.length - 1;
 </section>
 
 <script>
-  import { initStacking } from '../../scripts/stacking';
-  initStacking();
+  import { initTimeline } from '../../scripts/timeline';
+  initTimeline();
 </script>
 
 <style>
@@ -108,133 +110,87 @@ const lastIndex = items.length - 1;
   }
 
   .ex__list {
+    --gutter: 64px; /* room for the timeline rail left of the cards */
+    --node: 18px;
+    --node-y: 7px; /* ring's top, measured from the entry's top: level with the title */
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 var(--gutter);
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 64px;
   }
 
-  /* Sticky stacking needs JS for the tall-card guard, so it's gated on html.js. */
-  :global(.js) .row {
-    position: sticky;
-    top: var(--stack-top, calc(112px + var(--n) * 18px));
-  }
-
-  .row__card {
-    --p: 0;
+  .row {
     position: relative;
+  }
+
+  /* Plain entry on the cream page (no box): date column | content. */
+  .row__card {
     display: grid;
-    grid-template-columns: 200px 28px minmax(0, 1fr);
-    column-gap: 28px;
-    padding: 32px 32px 32px 0;
-    border-radius: var(--radius-card);
-    background: linear-gradient(160deg, #1b1715 0%, #141110 100%);
-    border: 1px solid var(--line-soft);
-    /* shadows tinted for the cream page behind the dark tiles (as on the Recognition cards) */
-    box-shadow:
-      0 -24px 60px -34px rgba(60, 35, 15, 0.45),
-      0 30px 60px -32px rgba(60, 35, 15, 0.55);
-    color: var(--white);
-    transform-origin: 50% 0;
-    transition:
-      border-color 0.35s,
-      background 0.35s;
-  }
-
-  /* Dimming layer for the "covered" state */
-  .row__card::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    background: #0a0807;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .row__card:hover {
-    border-color: rgba(210, 154, 98, 0.35);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .row__card {
-      transform: scale(calc(1 - var(--p) * 0.06));
-      will-change: transform;
-    }
-
-    .row__card::after {
-      opacity: calc(var(--p) * 0.55);
-    }
-
-    /* Nothing covers the last card: its --p only drives the timeline fill. */
-    .row__card.is-last {
-      transform: none;
-    }
-
-    .row__card.is-last::after {
-      opacity: 0;
-    }
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 56px;
   }
 
   .row__date {
-    padding: 4px 0 0 32px;
+    padding-top: 4px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--taupe);
+    color: var(--accent-on-cream);
     line-height: 1.5;
   }
 
-  .row__dotcol {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 6px;
-  }
-
-  .dot {
-    position: relative;
-    z-index: 1;
-    display: block;
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
+  /* ---- Timeline rail (left gutter, on the cream page) ---- */
+  .node {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--gutter) * -0.5 - var(--node) / 2);
+    top: var(--node-y);
+    width: var(--node);
+    height: var(--node);
     border-radius: 50%;
-    background: var(--bg-hero);
-    border: 3px solid var(--bronze);
+    background: var(--bg-cream);
+    border: 2.5px solid rgba(143, 91, 34, 0.55);
     transition:
-      background 0.3s,
-      transform 0.3s;
+      background 0.35s,
+      border-color 0.35s,
+      box-shadow 0.35s;
   }
 
-  .row__card:hover .dot {
-    background: var(--bronze);
-    transform: scale(1.15);
+  .row.is-reached .node {
+    background: var(--accent-on-cream);
+    border-color: var(--accent-on-cream);
+    box-shadow: 0 0 0 5px rgba(143, 91, 34, 0.16);
   }
 
-  /* This entry's slice of the timeline; fills as the next card covers it */
-  .row__line {
-    position: relative;
-    flex: 1 1 auto;
+  /* Line from this ring to the next; its length is set by script as the cards stack. */
+  .seg {
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--gutter) * -0.5 - 1px);
+    top: calc(var(--node-y) + var(--node) / 2);
     width: 2px;
-    margin: 10px 0 -14px;
-    background: var(--line);
+    height: var(--seg, calc(100% + 64px));
     border-radius: 2px;
+    background: rgba(27, 23, 21, 0.16);
     overflow: hidden;
   }
 
-  .row__line-fill {
+  .seg__fill {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, var(--bronze), rgba(210, 154, 98, 0.35));
+    background: linear-gradient(180deg, var(--accent-on-cream), rgba(143, 91, 34, 0.6));
     transform-origin: top;
-    transform: scaleY(var(--p));
+    transform: scaleY(var(--fill, 0));
   }
 
-  :global(html:not(.js)) .row__line-fill {
+  /* Without JS there is no scroll progress: show the whole rail as filled. */
+  :global(html:not(.js)) .seg__fill {
     transform: none;
+  }
+
+  :global(html:not(.js)) .node {
+    background: var(--accent-on-cream);
   }
 
   .row__body {
@@ -261,23 +217,18 @@ const lastIndex = items.length - 1;
   .row__org {
     font-size: 16px;
     font-weight: 600;
-    color: var(--white);
-    transition: color 0.3s;
-  }
-
-  .row__card:hover .row__org {
-    color: var(--bronze);
+    color: var(--ink);
   }
 
   .row__loc {
     font-size: 13px;
-    color: var(--muted);
+    color: var(--ink-muted);
   }
 
   .row__intro {
     font-size: 15px;
     line-height: 1.6;
-    color: var(--cream);
+    color: var(--ink);
     font-weight: 500;
   }
 
@@ -289,7 +240,7 @@ const lastIndex = items.length - 1;
     gap: 8px;
     font-size: 15px;
     line-height: 1.6;
-    color: var(--body);
+    color: var(--ink-body);
   }
 
   .row__tags {
@@ -301,6 +252,15 @@ const lastIndex = items.length - 1;
     gap: 8px;
   }
 
+  .row__tags :global(.tag) {
+    background: rgba(27, 23, 21, 0.07);
+    color: var(--ink-body);
+  }
+
+  .row__bullets li::marker {
+    color: var(--accent-on-cream);
+  }
+
   /* <details> "Show N more" */
   .xm summary {
     list-style: none;
@@ -310,7 +270,7 @@ const lastIndex = items.length - 1;
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
-    color: var(--bronze);
+    color: var(--accent-on-cream);
     width: max-content;
     padding: 2px 0;
     border-radius: 4px;
@@ -322,7 +282,7 @@ const lastIndex = items.length - 1;
   }
 
   .xm summary:hover {
-    color: var(--white);
+    color: var(--ink);
   }
 
   .xm summary :global(svg) {
@@ -366,24 +326,14 @@ const lastIndex = items.length - 1;
     }
   }
 
-  @keyframes card-in {
-    from {
-      opacity: 0;
-      transform: translateY(80px) rotate(-1.5deg);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .dot--now::after {
+    .node--now::after {
       content: '';
       position: absolute;
       inset: -3px;
       border-radius: 50%;
-      background: var(--bronze);
+      background: var(--accent-on-cream);
+      opacity: 0;
       animation: ping 2s var(--ease-out) infinite;
     }
 
@@ -397,34 +347,20 @@ const lastIndex = items.length - 1;
   }
 
   @media (max-width: 760px) {
-    :global(.js) .row {
-      top: var(--stack-top, calc(84px + var(--n) * 12px));
+    .ex__list {
+      --gutter: 34px;
+      --node: 16px;
+      --node-y: 2px;
     }
 
     .row__card {
-      grid-template-columns: 20px minmax(0, 1fr);
-      column-gap: 14px;
+      grid-template-columns: minmax(0, 1fr);
       row-gap: 6px;
-      padding: 22px 20px 22px 14px;
     }
 
     .row__date {
-      grid-column: 2;
-      grid-row: 1;
       padding: 0;
       font-size: 13px;
-      color: var(--bronze);
-    }
-
-    .row__dotcol {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      padding-top: 4px;
-    }
-
-    .row__body {
-      grid-column: 2;
-      grid-row: 2;
     }
 
     .row__title {

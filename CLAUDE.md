@@ -36,7 +36,7 @@ single page plus a page for each project, hosted on **GitHub Pages** at a custom
 src/
   layouts/BaseLayout.astro      # <head>: SEO title/description, OG/Twitter tags, canonical, favicon, theme-color #141110, JSON-LD Person
   components/layout/Header.astro  Footer.astro
-  components/sections/Hero.astro About.astro Projects.astro Experience.astro Skills.astro Recognition.astro Contact.astro
+  components/sections/Hero.astro About.astro Projects.astro Experience.astro Leadership.astro Skills.astro Recognition.astro Contact.astro
   components/ui/ Button.astro Tag.astro SectionHeading.astro ProjectCard.astro ProjectModal.astro ProjectArt.astro TechIcon.astro
   pages/index.astro             # all sections in order
   pages/projects/[slug].astro   # one shareable page per project (getStaticPaths from src/data/projects.ts)
@@ -45,8 +45,8 @@ src/
   scripts/                      # small TS modules: reveal.ts, roles.ts, projects.ts (filter/more/modal), clipboard.ts
 ```
 **Delete** (not in the design): `Achievements.astro` (becomes `Recognition.astro`), `Education.astro`,
-`Leadership.astro`, `Publications.astro`, `src/data/education.ts`, `leadership.ts`, `certifications.ts`,
-`src/pages/projects/index.astro`.
+`Publications.astro`, `src/data/education.ts`, `certifications.ts`, `src/pages/projects/index.astro`.
+(Leadership was added back later at the owner's request: `Leadership.astro` + `src/data/leadership.ts`.)
 
 ## Behaviour checklist
 - Header: logo (VM tile SVG = `public/images/brand/logo-icon.svg` + "Vihanga" wordmark with a white dot on the "ı"),
@@ -62,9 +62,13 @@ src/
   tags. Show **6 cards on desktop / 3 on mobile** then a "Show N more projects / Show less" button
   (N depends on the active filter and breakpoint). Clicking a card opens the **modal** with full details
   and prev/next. The modal should also link to `/projects/<slug>`. "More on GitHub" pill at the bottom.
-- Experience: single vertical timeline, date column left, dot + line, title/org/location, optional intro,
-  first 2 bullets + `<details>` "Show N more", tag pills. The line fills in bronze as you scroll.
-- Tech Stack: accordion of 5 groups, groups 0 and 1 open by default, collapsed rows show an icon preview,
+- Experience (jobs/internships only, `src/data/experience.ts`): plain entries on the cream page (no card),
+  timeline rail in the left gutter (ring per entry, line fills in bronze as you scroll), date column,
+  title/org/location, optional intro, first 2 bullets + `<details>` "Show N more", tag pills.
+- Leadership (`src/data/leadership.ts`, newest first): dark section, grid of numbered cards (01, 02…),
+  date tag, role, organisation, first 2 bullets + `<details>` "Show N more". Must look different from
+  Experience.
+- Tech Stack: accordion of 5 groups, all groups collapsed by default, collapsed rows show an icon preview,
   "Expand all / Collapse all" button, tiles with brand-colour hover.
 - Recognition (**light/cream section**): dark publication cards (arrow + link only when `url` is set),
   awards list with round icon, title, org and year.

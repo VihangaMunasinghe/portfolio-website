@@ -1,0 +1,159 @@
+---
+/**
+ * One shared photo viewer for the whole site (award photos, leadership photos), rendered once
+ * by BaseLayout. Native <dialog>: Esc closes it, focus stays inside, the page behind is inert.
+ * scripts/lightbox.ts opens it from any [data-lightbox] trigger and handles prev / next.
+ */
+import Icon from './Icon.astro';
+import { sections } from '../../data/sections';
+
+const t = sections.common;
+---
+
+<dialog class="lb" id="photo-lightbox" aria-label={t.photoDialog} data-lenis-prevent>
+  <button class="lb__close" type="button" data-lightbox-close aria-label={t.closePhoto}>
+    <Icon name="close" size={18} />
+  </button>
+  <figure class="lb__fig">
+    <div class="lb__stage">
+      <img class="lb__img" alt="" />
+      <button class="lb__nav lb__nav--prev" type="button" data-lightbox-prev aria-label={t.prevPhoto} hidden>
+        <Icon name="arrow-left" size={18} />
+      </button>
+      <button class="lb__nav lb__nav--next" type="button" data-lightbox-next aria-label={t.nextPhoto} hidden>
+        <Icon name="arrow-right" size={18} />
+      </button>
+    </div>
+    <figcaption class="lb__cap">
+      <span class="lb__cap-text"></span>
+      <span class="lb__count" aria-live="polite"></span>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+  import { initLightbox } from '../../scripts/lightbox';
+  initLightbox();
+</script>
+
+<style>
+  .lb {
+    max-width: min(92vw, 1100px);
+    max-height: 92vh;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #1a1614;
+    color: var(--white);
+    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+    overflow: auto;
+  }
+
+  .lb::backdrop {
+    background: rgba(8, 6, 5, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .lb__fig {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lb__stage {
+    position: relative;
+  }
+
+  .lb__img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 110px);
+    margin: 0 auto;
+    border-radius: 14px;
+  }
+
+  .lb__cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 6px 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--body);
+  }
+
+  .lb__count {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lb__close,
+  .lb__nav {
+    position: absolute;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 17, 16, 0.75);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .lb__nav[hidden] {
+    display: none;
+  }
+
+  .lb__close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .lb__nav {
+    top: 50%;
+    margin-top: -20px;
+  }
+
+  .lb__nav--prev {
+    left: 12px;
+  }
+
+  .lb__nav--next {
+    right: 12px;
+  }
+
+  .lb__close:hover,
+  .lb__nav:hover {
+    background: var(--bronze);
+    color: var(--bg-hero);
+  }
+
+  @keyframes lb-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lb[open] {
+      animation: lb-rise 0.4s var(--ease-out) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lb__close,
+    .lb__nav {
+      transition: none;
+    }
+  }
+</style>

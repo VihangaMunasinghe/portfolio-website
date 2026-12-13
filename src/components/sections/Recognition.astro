@@ -1,8 +1,11 @@
 ---
 /**
- * Recognition (cream section, Recognition.dc.html): publications as dark cards on the left
- * (the whole card becomes a link with an arrow only when `url` is set), awards list right.
+ * Recognition (cream section): publications as dark cards (the whole card becomes a link with
+ * an arrow only when `url` is set), then the awards as a masonry gallery of dark cards: the
+ * competition photo on top at its own aspect ratio (click = enlarge), year, title and
+ * organiser below. An award without a photo gets an icon panel instead.
  */
+import { Image, getImage } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Icon from '../ui/Icon.astro';
 import { publications } from '../../data/publications';
@@ -11,6 +14,27 @@ import { sections } from '../../data/sections';
 import type { Achievement } from '../../types';
 
 const t = sections.recognition;
+
+// Competition photos: every image in src/assets/competitions/, looked up by file name
+// (without extension) so an award's `image` field finds it whatever the format.
+const photoFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/competitions/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+});
+const photoByName = new Map(
+  Object.entries(photoFiles).map(([path, mod]) => [
+    (path.split('/').pop() ?? '').replace(/\.[^.]+$/, '').toLowerCase(),
+    mod.default,
+  ]),
+);
+
+// Thumbnail source + a larger version for the lightbox (both optimised at build time).
+const awards = await Promise.all(
+  achievements.map(async (a) => {
+    const photo = a.image ? photoByName.get(a.image.toLowerCase()) : undefined;
+    const full = photo ? (await getImage({ src: photo, width: 1600, format: 'webp' })).src : null;
+    return { ...a, photo, full };
+  }),
+);
 
 // Award icons, from the design.
 const AWARD_ICONS: Record<Achievement['icon'], string> = {
@@ -32,78 +56,101 @@ const AWARD_ICONS: Record<Achievement['icon'], string> = {
       <SectionHeading label={t.label} title={t.heading} id="recognition-title" />
     </div>
 
-    <div class="rc__cols">
-      <div class="rc__col rc__col--pubs">
-        <h3 class="rc__sub">{t.publications}</h3>
-        <ul class="rc__pubs" role="list">
-          {
-            publications.map((p) => {
-              const Tag = p.url ? 'a' : 'div';
-              return (
-                <li class="reveal reveal--card">
-                  <Tag
-                    class:list={['pub', { 'pub--link': !!p.url }]}
-                    href={p.url ?? undefined}
-                    target={p.url ? '_blank' : undefined}
-                    rel={p.url ? 'noopener noreferrer' : undefined}
-                  >
-                    <div class="pub__top">
-                      <span class:list={['pub__venue', { 'is-highlight': p.highlight }]}>{p.venue}</span>
-                      {p.url && (
-                        <span class="pub__arrow" aria-hidden="true">
-                          <Icon name="arrow-right" size={16} />
-                        </span>
-                      )}
-                    </div>
-                    <h4 class="pub__title">{p.title}</h4>
-                    <p class="pub__meta">
-                      {p.type} · {p.meta}
-                      {p.book && (
-                        <>
-                          <br />
-                          <span class="pub__book">{p.book}</span>
-                        </>
-                      )}
-                    </p>
-                  </Tag>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </div>
-
-      <div class="rc__col rc__col--awards">
-        <h3 class="rc__sub">{t.awards}</h3>
-        <ul class="awards" role="list">
-          {
-            achievements.map((a) => (
-              <li class="award reveal">
-                <span class="award__ic" aria-hidden="true">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    set:html={AWARD_ICONS[a.icon]}
-                  />
-                </span>
-                <div class="award__text">
-                  <p class="award__title">{a.title}</p>
-                  <p class="award__org">{a.org}</p>
-                </div>
-                <p class="award__year">{a.year}</p>
+    <div class="rc__block">
+      <h3 class="rc__sub">{t.publications}</h3>
+      <ul class="rc__pubs" role="list">
+        {
+          publications.map((p) => {
+            const Tag = p.url ? 'a' : 'div';
+            return (
+              <li class="reveal reveal--card">
+                <Tag
+                  class:list={['pub', { 'pub--link': !!p.url }]}
+                  href={p.url ?? undefined}
+                  target={p.url ? '_blank' : undefined}
+                  rel={p.url ? 'noopener noreferrer' : undefined}
+                >
+                  <div class="pub__top">
+                    <span class:list={['pub__venue', { 'is-highlight': p.highlight }]}>{p.venue}</span>
+                    {p.url && (
+                      <span class="pub__arrow" aria-hidden="true">
+                        <Icon name="arrow-right" size={16} />
+                      </span>
+                    )}
+                  </div>
+                  <h4 class="pub__title">{p.title}</h4>
+                  <p class="pub__meta">
+                    {p.type} · {p.meta}
+                    {p.book && (
+                      <>
+                        <br />
+                        <span class="pub__book">{p.book}</span>
+                      </>
+                    )}
+                  </p>
+                </Tag>
               </li>
-            ))
-          }
-        </ul>
-      </div>
+            );
+          })
+        }
+      </ul>
+    </div>
+
+    <div class="rc__block">
+      <h3 class="rc__sub">{t.awards}</h3>
+      <ul class="gallery" role="list">
+        {
+          awards.map((a) => (
+            <li class="gcard reveal reveal--card">
+              <article class="gcard__inner">
+                {a.photo && a.full ? (
+                  <button
+                    class="gcard__media gcard__media--photo"
+                    type="button"
+                    data-lightbox
+                    data-full={a.full}
+                    data-caption={`${a.title} · ${a.org}`}
+                    aria-haspopup="dialog"
+                    aria-label={t.viewPhoto(a.title)}
+                  >
+                    <Image
+                      src={a.photo}
+                      alt=""
+                      widths={[480, 720, 1080]}
+                      sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"
+                      format="webp"
+                      loading="lazy"
+                    />
+                  </button>
+                ) : (
+                  <div class="gcard__media gcard__media--icon" aria-hidden="true">
+                    <span class="gcard__glow" />
+                    <svg
+                      width="56"
+                      height="56"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      set:html={AWARD_ICONS[a.icon]}
+                    />
+                  </div>
+                )}
+                <div class="gcard__body">
+                  <span class="tag tag--accent">{a.year}</span>
+                  <h4 class="gcard__title">{a.title}</h4>
+                  <p class="gcard__org">{a.org}</p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
+
 </section>
 
 <style>
@@ -113,26 +160,11 @@ const AWARD_ICONS: Record<Achievement['icon'], string> = {
     gap: 56px;
   }
 
-  .rc__cols {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px;
-    align-items: flex-start;
-  }
-
-  .rc__col {
-    min-width: 0;
+  .rc__block {
     display: flex;
     flex-direction: column;
     gap: 20px;
-  }
-
-  .rc__col--pubs {
-    flex: 1 1 520px;
-  }
-
-  .rc__col--awards {
-    flex: 1 1 440px;
+    min-width: 0;
   }
 
   .rc__sub {
@@ -145,9 +177,17 @@ const AWARD_ICONS: Record<Achievement['icon'], string> = {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 24px;
+  }
+
+  .rc__pubs > li {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+  }
+
+  .rc__pubs .pub {
+    width: 100%;
   }
 
   .pub {
@@ -233,97 +273,145 @@ const AWARD_ICONS: Record<Achievement['icon'], string> = {
     color: var(--muted);
   }
 
-  .awards {
+  /* Awards: masonry gallery (CSS columns, so each photo keeps its own aspect ratio) */
+  .gallery {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid rgba(27, 23, 21, 0.14);
+    column-count: 3;
+    column-gap: 24px;
   }
 
-  .award {
+  .gcard {
+    display: block;
+    break-inside: avoid;
+    margin-bottom: 24px;
+  }
+
+  .gcard__inner {
     display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 22px 0;
-    border-bottom: 1px solid rgba(27, 23, 21, 0.14);
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    color: var(--white);
+    border: 1px solid var(--line-soft);
+    box-shadow: 0 30px 60px -32px rgba(60, 35, 15, 0.55);
     transition:
-      padding-left 0.35s var(--ease-out),
+      transform 0.45s var(--ease-out),
+      border-color 0.3s,
       background 0.3s;
   }
 
-  .award:hover {
-    padding-left: 16px;
-    background: rgba(27, 23, 21, 0.04);
+  .gcard__inner:hover {
+    transform: translateY(-6px);
+    border-color: rgba(210, 154, 98, 0.55);
+    background: var(--card-hover);
   }
 
-  .award__ic {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    border-radius: 50%;
-    background: rgba(168, 102, 42, 0.12);
-    color: var(--accent-on-cream);
+  .gcard__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: #110e0d;
+  }
+
+  button.gcard__media {
+    padding: 0;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .gcard__media--photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .gcard__inner:hover .gcard__media--photo :global(img) {
+    transform: scale(1.04);
+  }
+
+  .gcard__media--icon {
+    height: 170px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition:
-      background 0.3s,
-      color 0.3s;
+    color: var(--bronze);
+    background: var(--panel);
   }
 
-  .award:hover .award__ic {
-    background: var(--accent-on-cream);
-    color: var(--white);
+  .gcard__glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(210, 154, 98, 0.32) 0%, rgba(210, 154, 98, 0) 65%);
   }
 
-  .award__text {
-    flex: 1 1 auto;
-    min-width: 0;
+  .gcard__media--icon svg {
+    position: relative;
   }
 
-  .award__title {
-    font-size: 17px;
+  .gcard__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px 26px 28px;
+  }
+
+  .gcard__title {
+    margin: 0;
+    font-size: 21px;
     font-weight: 700;
-    line-height: 1.4;
-    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: -0.3px;
   }
 
-  .award__org {
-    font-size: 14px;
-    color: var(--ink-body);
-    margin-top: 2px;
-  }
-
-  .award__year {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink-muted);
+  .gcard__org {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--taupe);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .pub,
-    .award {
+    .gcard__inner,
+    .gcard__media--photo :global(img) {
       transition: none;
     }
-    .pub:hover {
+
+    .pub:hover,
+    .gcard__inner:hover,
+    .gcard__inner:hover .gcard__media--photo :global(img) {
       transform: none;
     }
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1100px) {
+    .gallery {
+      column-count: 2;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .gallery {
+      column-count: 1;
+    }
+
     .pub {
       padding: 22px;
     }
+
     .pub__title {
       font-size: 18px;
     }
-    .award {
-      gap: 14px;
-    }
-    .award__ic {
-      width: 40px;
-      height: 40px;
-      flex-basis: 40px;
+
+    .gcard__body {
+      padding: 20px 22px 24px;
     }
   }
 </style>

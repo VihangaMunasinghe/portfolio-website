@@ -42,4 +42,6 @@ export interface Publication {
 export interface Achievement {
   year: number; title: string; org: string;
   icon: 'medal' | 'globe' | 'rocket' | 'trophy' | 'bulb';
+  /** Photo for this award: the file name WITHOUT extension, from src/assets/competitions/. */
+  image?: string;
 }

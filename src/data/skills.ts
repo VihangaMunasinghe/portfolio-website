@@ -4,8 +4,9 @@ import type { SkillGroup } from '../types';
 // renamed/removed in newer simple-icons versions — if one is missing, use the SVG path
 // for that tool from docs/design/sections/TechStack.dc.html (const STACK), which holds
 // every icon path and brand colour used in the design.
-// Groups 0 and 1 are expanded by default; the rest are collapsed with an icon preview.
-export const SKILLS_OPEN_BY_DEFAULT = [0, 1];
+// Indexes of the groups that start expanded. Empty = every group starts collapsed (each
+// collapsed row shows an icon preview). Example: [0, 1] opens the first two.
+export const SKILLS_OPEN_BY_DEFAULT: number[] = [];
 
 export const skillGroups: SkillGroup[] = [
   {
